@@ -1,3 +1,4 @@
+
 package com.sohbet.repository;
 
 import java.util.Optional;
@@ -9,8 +10,9 @@ import com.sohbet.domain.Role;
 import com.sohbet.enums.RoleType;
 
 @Repository
-public interface RoleRepository  extends JpaRepository<Role, Integer>{
-	
-	Optional<Role> findByType(RoleType type);
+public interface RoleRepository extends JpaRepository<Role, Integer> {
 
+    Optional<Role> findByType(RoleType type);
+
+    boolean existsByType(RoleType type);
 }

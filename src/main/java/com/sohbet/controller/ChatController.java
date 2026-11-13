@@ -48,7 +48,7 @@ public class ChatController {
 	// ------------ create single chat -------------------
 	@Transactional
 	@PostMapping("/single")
-//	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_ANONYMOUS')")
+
 	public ResponseEntity<ChatDTO> createSingleChat(@Valid @RequestBody SingleChatRequest singleChatRequest) {
 
 		ChatDTO chatDto = chatService.createChat(singleChatRequest.getUserId());
@@ -133,6 +133,7 @@ public class ChatController {
 	// ------------ remove admin from  -------------------
 	@Transactional
 	@PatchMapping("/{chatId}/removeAdmin/{userId}")
+//	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_ANONYMOUS')")
 	public ResponseEntity<ChatDTO> removeAdminFromGroup(@PathVariable Long chatId, @PathVariable Long userId) {
 		UserDTO userDTO = userService.findUserProfile();
 		User user = userMapper.userDTOToUser(userDTO);

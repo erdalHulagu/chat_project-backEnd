@@ -37,12 +37,15 @@ public class ErrorMessage {
 	public static final String USER_LIST_IS_EMPTY = "List of users is empty";
 	public static final String EMAIL_IS_NOT_MATCH = "Email is not match";
 	public static final String EMAIL_NOT_FOUND = "Email not found";
+	public static final String EMAIL_OR_PASSWORD_NOT_FOUND = "Email veya parola hatalı.";
 	public static final String UNVALID_TOKEN = "Reciev invalid token";
 	public static final String CHAT_NOT_FOUND_MESSAGE = "Chat not found with id %s";
 	public static final String MESSAGE_NOT_FOUND = "Message not found with id %s";
 	public static final String THIS_USER_ALREADY_ADMIN = "%s is already admin ";
 	public static final String THIS_USER_IS_NOT_ADMIN = "%s is not an admin";
 	public static final String THIS_USER_ALREADY_EXIST ="%s is already exist" ;
+	public static final String User_CANNAT_BE_NULL = "User cannot be null";
+	public static final String EMAIL_CANNAT_BE_NULL = "E-posta adresi boş olamaz.";
 	
 	
 	

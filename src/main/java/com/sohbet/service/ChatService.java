@@ -38,8 +38,8 @@ import jakarta.validation.Valid;
 public class ChatService {
 
 	@Autowired
-	private ChatRepository chatRepository; // 23528429-6870-4b91-b125-6f18af9d23de 2e7f20af-ddfe-451f-8b24-5a2ee3c19d59
-											// 2fe789b6-1cde-4832-80b7-f52b7d52c6e2
+	private ChatRepository chatRepository; 
+											
 	@Autowired
 	private UserService userService;
 
@@ -55,15 +55,7 @@ public class ChatService {
 	@Autowired
 	private UserRepository userRepository;
 
-//	
-//	public ChatService(ChatRepository chatRepository, UserService userService, UserMapper userMapper,
-//			ChatMapper chatMapper) {
-//		this.chatRepository = chatRepository;
-//		this.userService = userService;
-//		this.userMapper = userMapper;
-//		this.chatMapper = chatMapper;
-//	}
-//
+
 	public ChatDTO createSingleChat(Long userId) {
 
 		User currentUser = userService.getCurrentUser();

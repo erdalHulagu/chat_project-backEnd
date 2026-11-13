@@ -1,19 +1,18 @@
+
 package com.sohbet.service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.sohbet.DTO.UserDTO;
 import com.sohbet.domain.Image;
@@ -29,386 +28,399 @@ import com.sohbet.repository.UserRepository;
 import com.sohbet.request.RegisterRequest;
 import com.sohbet.request.UpdateUserRequest;
 import com.sohbet.security.config.SecurityUtils;
-import jakarta.transaction.Transactional;
 
 @Service
+@Transactional(readOnly = true)
 public class UserService {
 
-	@Autowired
-	private UserRepository userRepository;
+	private final UserRepository userRepository;
+	private final ImageService imageService;
+	private final UserMapper userMapper;
+	private final RoleService roleService;
+	private final PasswordEncoder passwordEncoder;
 
-	@Autowired
-	private ImageService imageService;
+	public UserService(UserRepository userRepository, ImageService imageService, UserMapper userMapper,
+			RoleService roleService, PasswordEncoder passwordEncoder) {
 
-	@Autowired
-	private UserMapper userMapper;
+		this.userRepository = userRepository;
+		this.imageService = imageService;
+		this.userMapper = userMapper;
+		this.roleService = roleService;
+		this.passwordEncoder = passwordEncoder;
+	}
 
-	@Autowired
-	private RoleService roleService;
+	// ---------------- CURRENT USER ----------------
 
-	@Autowired
-	private PasswordEncoder passwordEncoder;
-
-	private static final Logger logger = LoggerFactory.getLogger(UserService.class);
-
-	// ------------------ get current user ------------------------
 	public User getCurrentUser() {
 
 		String email = SecurityUtils.getCurrentUserLogin()
 				.orElseThrow(() -> new ResourceNotFoundException(ErrorMessage.PRINCIPAL_FOUND_MESSAGE));
-		User user = getUserByEmail(email);
 
-		return user;
-
+		return getUserByEmail(email);
 	}
 
-// -------------------  get userDTO by id --------------
+	// ---------------- GET USER ----------------
 
-	@Transactional
 	public UserDTO getUser(Long id) {
 
 		User user = getUserById(id);
 
-		UserDTO userDTO = userMapper.userToUserDto(user);
-		return userDTO;
-
-	}
-
-// -------------------  get user by id --------------
-
-	public User getUserById(Long id) {
-
-		User user = userRepository.findUserById(id).orElseThrow(
-				() -> new ResourceNotFoundException(String.format(ErrorMessage.USER_NOT_FOUND_MESSAGE, id)));
-
-		return user;
-	}
-
-	// --------------------get user profile------------------------
-	public UserDTO findUserProfile() {
-
-		User user = getCurrentUser();
-
-		if (user == null) {
-			throw new ResourceNotFoundException(String.format(ErrorMessage.USER_NOT_FOUND_MESSAGE, user));
-
-		}
-		UserDTO userDTO = userMapper.userToUserDto(user);
-		return userDTO;
-
-	}
-
-	public Page<UserDTO> getAllByPage(Pageable pageable) {
-		Page<User> userPage = userRepository.findAll(pageable);
-
-		return getUserDTOPage(userPage);
-
-	}
-
-	// --------------------get all users pageable------------------------
-	private Page<UserDTO> getUserDTOPage(Page<User> userPage) {
-
-		Page<UserDTO> usersDTOPage = userPage.map(new Function<User, UserDTO>() {
-
-			@Override
-			public UserDTO apply(User user) {
-
-				return userMapper.userToUserDto(user);
-			}
-		});
-
-		if (usersDTOPage.isEmpty()) {
-			throw new ResourceNotFoundException(String.format(ErrorMessage.USER_LIST_IS_EMPTY));
-		}
-
-		return usersDTOPage;
-
-	}
-
-//--------------------get all users------------------------
-	public Set<UserDTO> getAllUsers() {
-		List<User> userList = userRepository.findAll();
-		Set<User> userSet = userList.stream().collect(Collectors.toSet());
-
-		if (userList.isEmpty()) {
-			throw new ResourceNotFoundException(String.format(ErrorMessage.USER_LIST_IS_EMPTY));
-		}
-		Set<UserDTO> userDTOList = userMapper.mapUserListToUserDTOList(userSet);
-		return userDTOList;
-	}
-
-	public UserDTO updateUser(UpdateUserRequest updateUserRequest) {
-		User user = getCurrentUser();
-
-		if (user == null) {
-			throw new ResourceNotFoundException(String.format(ErrorMessage.USER_NOT_FOUND_MESSAGE));
-		}
-
-		boolean emailExist = userRepository.existsByEmail(updateUserRequest.getEmail());
-		if (emailExist && (!updateUserRequest.getEmail().equals(user.getEmail()))) {
-			throw new ConflictException(
-					String.format(ErrorMessage.EMAIL_ALREADY_EXIST_MESSAGE, updateUserRequest.getEmail()));
-		}
-
-		String imageId = user.getProfileImage().getId();
-
-		List<User> userList = userRepository.findUserByImageId(imageId);
-
-		for (User u : userList) {
-			// bana gelen user Id si ile yukardakiList türündeki userId leri eşit olmaları
-			// lazım,
-			// eğer eşit değilse girilenm image başka bir user için yüklenmiş
-			if (user.getId().longValue() != u.getId().longValue()) {
-				throw new ConflictException(ErrorMessage.IMAGE_USED_MESSAGE);
-			}
-
-		}
-
-		Role role = roleService.findByType(RoleType.ROLE_ANONYMOUS);
-		user.getRoles().add(role);
-		user.setUpdateAt(LocalDateTime.now());
-		user.setFirstName(updateUserRequest.getFirstName());
-		user.setLastName(updateUserRequest.getLastName());
-		user.setAddress(updateUserRequest.getAddress());
-		user.setPhone(updateUserRequest.getPhone());
-		user.setEmail(updateUserRequest.getEmail());
-		user.setPostCode(updateUserRequest.getPostCode());
-
-		User newuser = userRepository.save(user);
-		return userMapper.userToUserDto(newuser);
-	}
-
-	public Image upDateUserImages(User user, String imageId) {
-
-		Image image = imageService.getImageById(imageId);
-
-		List<User> userList = userRepository.findUserByImageId(image.getId());
-
-		for (User u : userList) {
-			// bana gelen user Id si ile yukardakiList türündeki userId leri eşit olmaları
-			// lazım,
-			// eğer eşit değilse girilenm image başka bir user için yüklenmiş
-			if (user.getId().longValue() != u.getId().longValue()) {
-				throw new ConflictException(ErrorMessage.IMAGE_USED_MESSAGE);
-			}
-
-		}
-		user.setProfileImage(image);
-		user.getMyImages().add(image);
-
-		User usr = userRepository.save(user);
-
-		return usr.getProfileImage();
-	}
-//	public UserDTO updateUser(UpdateUserRequest updateUserRequest, String imageId) {
-//		User user = getCurrentUser();
-//		
-//		if (user == null) {
-//			throw new ResourceNotFoundException(String.format(ErrorMessage.USER_NOT_FOUND_MESSAGE));
-//		}
-//		
-//		boolean emailExist = userRepository.existsByEmail(updateUserRequest.getEmail());
-//		if (emailExist && (!updateUserRequest.getEmail().equals(user.getEmail()))) {
-//			throw new ConflictException(
-//					String.format(ErrorMessage.EMAIL_ALREADY_EXIST_MESSAGE, updateUserRequest.getEmail()));
-//		}
-//		
-//		
-//		Image image = imageService.getImageById(imageId);
-//		
-//		if (image==null) {
-//			
-//			image=null;
-//		}
-//		
-//		
-//		List<User> userList = userRepository.findUserByImageId(image.getId());
-//		
-//		for (User u : userList) {
-//			// bana gelen user Id si ile yukardakiList türündeki userId leri eşit olmaları
-//			// lazım,
-//			// eğer eşit değilse girilenm image başka bir user için yüklenmiş
-//			if (user.getId().longValue() != u.getId().longValue()) {
-//				throw new ConflictException(ErrorMessage.IMAGE_USED_MESSAGE);
-//			}
-//			
-//		}
-//		
-//		
-//		user.setProfileImage(image); // Sadece `profileImage` null değilse ayarlanır
-//		user.getMyImages().add(image);
-//		Role role = roleService.findByType(RoleType.ROLE_ANONYMOUS);
-//		user.getRoles().add(role);
-//		user.setUpdateAt(LocalDateTime.now());
-//		user.setFirstName(updateUserRequest.getFirstName());
-//		user.setLastName(updateUserRequest.getLastName());
-//		user.setAddress(updateUserRequest.getAddress());
-//		user.setPhone(updateUserRequest.getPhone());
-//		user.setEmail(updateUserRequest.getEmail());
-//		user.setPostCode(updateUserRequest.getPostCode());
-//		
-//		User newuser =userRepository.save(user);
-//		return userMapper.userToUserDto(newuser);
-//	}
-
-	// ---------------- register user----------------------
-
-	public void saveUser(RegisterRequest registerRequest) {
-
-		Image profileImage = imageService.getImageById(registerRequest.getProfileImage());
-
-		Set<Image> imFiles = new HashSet<>();
-		imFiles.add(profileImage);
-
-		// set user role
-		Role role = roleService.findByType(RoleType.ROLE_ANONYMOUS);
-
-		// encode password
-		String encodedPassword = passwordEncoder.encode(registerRequest.getPassword());
-
-		// check email if exist
-		if (userRepository.existsByEmail(registerRequest.getEmail())) {
-			throw new ConflictException(
-					String.format(ErrorMessage.EMAIL_ALREADY_EXIST_MESSAGE, registerRequest.getEmail()));
-		}
-
-		User user = new User();
-		user.setMyImages(imFiles);
-		user.setProfileImage(profileImage);
-
-//		 Integer usedUserImage =
-//		 userRepository.findUserCountByImageId(profileImage.getId());
-//		
-//		 if (usedUserImage > 0) {
-//		 throw new ConflictException(ErrorMessage.IMAGE_USED_MESSAGE);
-//		 }
-
-		user.setCreateAt(LocalDateTime.now());
-		user.getRoles().add(role);
-		user.setPassword(encodedPassword);
-		user.setFirstName(registerRequest.getFirstName());
-		user.setLastName(registerRequest.getLastName());
-		user.setEmail(registerRequest.getEmail());
-		user.setAddress(registerRequest.getAddress());
-		user.setPostCode(registerRequest.getPostCode());
-		user.setPhone(registerRequest.getPhone());
-
-		userRepository.save(user);
-
-	}
-
-	// --------------------search users by imageId-----------------
-	public UserDTO findUserByImageId(String imageId) {
-
-		Image image = imageService.getImageById(imageId);
-
-		if (image == null) {
-
-			throw new ResourceNotFoundException(ErrorMessage.IMAGE_NOT_FOUND_MESSAGE);
-
-		}
-
-		List<User> users = userRepository.findAll();
-		User user = new User();
-		for (User u : users) {
-			if (u.getProfileImage().getId().equals(image.getId())) {
-				user = u;
-			} else {
-				throw new ResourceNotFoundException(String.format(ErrorMessage.IMAGE_NOT_FOUND_MESSAGE, imageId));
-			}
-
-		}
 		return userMapper.userToUserDto(user);
 	}
 
-	// --------------------search users by name-----------------
+	public User getUserById(Long id) {
+
+		if (id == null) {
+			throw new BadRequestException(ErrorMessage.User_CANNAT_BE_NULL);
+		}
+
+		return userRepository.findUserById(id).orElseThrow(
+				() -> new ResourceNotFoundException(String.format(ErrorMessage.USER_NOT_FOUND_MESSAGE, id)));
+	}
+
+	// ---------------- USER PROFILE ----------------
+
+	public UserDTO findUserProfile() {
+
+		return userMapper.userToUserDto(getCurrentUser());
+	}
+
+	// ---------------- PAGINATED USERS ----------------
+
+	public Page<UserDTO> getAllByPage(Pageable pageable) {
+
+		Page<User> userPage = userRepository.findAll(pageable);
+
+		if (userPage.isEmpty()) {
+			throw new ResourceNotFoundException(ErrorMessage.USER_LIST_IS_EMPTY);
+		}
+
+		return userPage.map(userMapper::userToUserDto);
+	}
+
+	// ---------------- ALL USERS ----------------
+
+	public Set<UserDTO> getAllUsers() {
+
+		List<User> users = userRepository.findAll();
+
+		if (users.isEmpty()) {
+			throw new ResourceNotFoundException(ErrorMessage.USER_LIST_IS_EMPTY);
+		}
+
+		Set<User> userSet = users.stream().collect(Collectors.toSet());
+
+		return userMapper.mapUserListToUserDTOList(userSet);
+	}
+
+	// ---------------- UPDATE USER ----------------
+
+	@Transactional
+	public UserDTO updateUser(UpdateUserRequest request) {
+
+		if (request == null) {
+			throw new BadRequestException(ErrorMessage.User_CANNAT_BE_NULL);
+		}
+
+		User user = getCurrentUser();
+
+		String newEmail = request.getEmail();
+
+		if (newEmail == null || newEmail.isBlank()) {
+			throw new BadRequestException(ErrorMessage.EMAIL_CANNAT_BE_NULL);
+		}
+
+		newEmail = newEmail.trim();
+
+		boolean emailChanged = !newEmail.equalsIgnoreCase(user.getEmail());
+
+		if (emailChanged && userRepository.existsByEmail(newEmail)) {
+			throw new ConflictException(String.format(ErrorMessage.EMAIL_ALREADY_EXIST_MESSAGE, newEmail));
+		}
+
+		user.setFirstName(request.getFirstName());
+		user.setLastName(request.getLastName());
+		user.setAddress(request.getAddress());
+		user.setPhone(request.getPhone());
+		user.setPostCode(request.getPostCode());
+
+		if (emailChanged) {
+			user.setEmail(newEmail);
+		}
+
+		// Parola ve roller bu metot üzerinden değiştirilemez.
+		user.setUpdateAt(LocalDateTime.now());
+
+		User savedUser = userRepository.save(user);
+
+		return userMapper.userToUserDto(savedUser);
+	}
+
+	// ---------------- UPDATE PROFILE IMAGE ----------------
+
+	@Transactional
+	public Image upDateUserImages(User user, String imageId) {
+
+		User currentUser = getCurrentUser();
+
+		if (user == null || user.getId() == null || !currentUser.getId().equals(user.getId())) {
+			throw new BadRequestException("Yalnızca kendi profil fotoğrafınızı değiştirebilirsiniz.");
+		}
+
+		if (imageId == null || imageId.isBlank()) {
+			throw new BadRequestException("Görsel ID boş olamaz.");
+		}
+
+		Image image = imageService.getImageById(imageId);
+
+		List<User> imageOwners = userRepository.findUserByImageId(image.getId());
+
+		for (User owner : imageOwners) {
+			if (!currentUser.getId().equals(owner.getId())) {
+				throw new ConflictException(ErrorMessage.IMAGE_USED_MESSAGE);
+			}
+		}
+
+		if (currentUser.getMyImages() == null) {
+			currentUser.setMyImages(new HashSet<>());
+		}
+
+		currentUser.setProfileImage(image);
+		currentUser.getMyImages().add(image);
+
+		userRepository.save(currentUser);
+
+		return image;
+	}
+
+	// ---------------- REGISTER USER ----------------
+
+	@Transactional
+	public void saveUser(RegisterRequest registerRequest) {
+
+		if (registerRequest == null) {
+			throw new BadRequestException("Kayıt bilgileri boş olamaz.");
+		}
+
+		String email = registerRequest.getEmail();
+
+		if (email == null || email.isBlank()) {
+			throw new BadRequestException("E-posta adresi boş olamaz.");
+		}
+
+		email = email.trim();
+
+		if (userRepository.existsByEmail(email)) {
+			throw new ConflictException(String.format(ErrorMessage.EMAIL_ALREADY_EXIST_MESSAGE, email));
+		}
+
+		if (registerRequest.getPassword() == null || registerRequest.getPassword().isBlank()) {
+			throw new BadRequestException("Parola boş olamaz.");
+		}
+
+		User user = new User();
+
+		user.setFirstName(registerRequest.getFirstName());
+		user.setLastName(registerRequest.getLastName());
+		user.setEmail(email);
+		user.setPassword(passwordEncoder.encode(registerRequest.getPassword()));
+		user.setAddress(registerRequest.getAddress());
+		user.setPostCode(registerRequest.getPostCode());
+		user.setPhone(registerRequest.getPhone());
+		user.setCreateAt(LocalDateTime.now());
+
+		// Kullanıcıdan gelen rol bilgisi dikkate alınmaz.
+		Role anonymousRole = roleService.findByType(RoleType.ROLE_ANONYMOUS);
+
+		user.setRoles(new HashSet<>());
+		user.getRoles().add(anonymousRole);
+
+		// Profil görseli isteğe bağlıdır.
+		String profileImageId = registerRequest.getProfileImage();
+
+		if (profileImageId != null && !profileImageId.isBlank()) {
+
+			Image profileImage = imageService.getImageById(profileImageId);
+
+			user.setProfileImage(profileImage);
+
+			user.setMyImages(new HashSet<>());
+			user.getMyImages().add(profileImage);
+		} else {
+			user.setMyImages(new HashSet<>());
+		}
+
+		userRepository.save(user);
+	}
+
+	// ---------------- FIND USER BY IMAGE ----------------
+
+	public UserDTO findUserByImageId(String imageId) {
+
+		if (imageId == null || imageId.isBlank()) {
+			throw new BadRequestException("Görsel ID boş olamaz.");
+		}
+
+		List<User> users = userRepository.findUserByImageId(imageId);
+
+		if (users.isEmpty()) {
+			throw new ResourceNotFoundException(ErrorMessage.IMAGE_NOT_FOUND_MESSAGE);
+		}
+
+		return userMapper.userToUserDto(users.get(0));
+	}
+
+	// ---------------- SEARCH USERS ----------------
+
 	public List<User> searchUserByName(String firstName) {
 
-		return userRepository.searchUsersByUserName(firstName);
+		if (firstName == null || firstName.isBlank()) {
+			throw new BadRequestException("İsim boş olamaz.");
+		}
+
+		return userRepository.searchUsersByUserName(firstName.trim());
 	}
 
+	// ---------------- DELETE USER ----------------
+
+	@Transactional
 	public void deleteUserById(Long id) {
 
-		userRepository.deleteById(id);
+		User currentUser = getCurrentUser();
 
-	}
-
-//------------------ add User As Friend ------------------
-	public void addUserAsFriend(User currentUser, Long friendId) {
-		User userToAdd = getUserById(friendId);
-		boolean isFriend = currentUser.getFriends().stream().anyMatch(fr -> fr.getId().equals(userToAdd.getId()));
-		if (isFriend) {
-			throw new ConflictException(String.format(ErrorMessage.THIS_USER_ALREADY_EXIST));
+		if (id == null || !currentUser.getId().equals(id)) {
+			throw new BadRequestException("Yalnızca kendi hesabınızı silebilirsiniz.");
 		}
 
-		currentUser.getFriends().add(userToAdd);
-		userToAdd.getFriends().add(currentUser);
+		User user = getUserById(id);
 
-		userRepository.save(currentUser);
-		userRepository.save(userToAdd);
+		if (Boolean.TRUE.equals(user.getBuiltIn())) {
+			throw new BadRequestException("Sistem kullanıcısı silinemez.");
+		}
 
+		userRepository.delete(user);
 	}
 
-	// ------------------ add image to your images ------------------
+	// ---------------- ADD FRIEND ----------------
+
+	@Transactional
+	public void addUserAsFriend(User currentUser, Long friendId) {
+
+		User authenticatedUser = getCurrentUser();
+
+		if (currentUser == null || currentUser.getId() == null
+				|| !authenticatedUser.getId().equals(currentUser.getId())) {
+			throw new BadRequestException("Bu işlem yalnızca oturum açmış kullanıcı için yapılabilir.");
+		}
+
+		if (friendId == null || authenticatedUser.getId().equals(friendId)) {
+			throw new BadRequestException("Kendinizi arkadaş olarak ekleyemezsiniz.");
+		}
+
+		User friend = getUserById(friendId);
+
+		if (authenticatedUser.getFriends() == null) {
+			authenticatedUser.setFriends(new ArrayList<>());
+		}
+
+		if (friend.getFriends() == null) {
+			friend.setFriends(new ArrayList<>());
+		}
+
+		boolean alreadyFriend = authenticatedUser.getFriends().stream()
+				.anyMatch(existing -> existing.getId().equals(friend.getId()));
+
+		if (alreadyFriend) {
+			throw new ConflictException(ErrorMessage.THIS_USER_ALREADY_EXIST);
+		}
+
+		authenticatedUser.getFriends().add(friend);
+		friend.getFriends().add(authenticatedUser);
+
+		userRepository.save(authenticatedUser);
+		userRepository.save(friend);
+	}
+
+	// ---------------- ADD IMAGE TO USER IMAGES ----------------
+
+	@Transactional
 	public void addImageToYourImages(User currentUser, String imageId) {
-		Image image = imageService.getImageById(imageId);
-		Set<Image> imgSet = new HashSet<>();
-		imgSet.add(image);
-		currentUser.setMyImages(imgSet);
-		userRepository.save(currentUser);
 
+		User authenticatedUser = getCurrentUser();
+
+		if (currentUser == null || currentUser.getId() == null
+				|| !authenticatedUser.getId().equals(currentUser.getId())) {
+			throw new BadRequestException("Yalnızca kendi görsel listenizi değiştirebilirsiniz.");
+		}
+
+		if (imageId == null || imageId.isBlank()) {
+			throw new BadRequestException("Görsel ID boş olamaz.");
+		}
+
+		Image image = imageService.getImageById(imageId);
+
+		if (authenticatedUser.getMyImages() == null) {
+			authenticatedUser.setMyImages(new HashSet<>());
+		}
+
+		authenticatedUser.getMyImages().add(image);
+
+		userRepository.save(authenticatedUser);
 	}
 
-//------------- find user by email-------------------
+	// ---------------- FIND USER BY EMAIL ----------------
+
 	public User getUserByEmail(String email) {
 
-		User user = userRepository.findByEmail(email).orElseThrow(
-				() -> new ResourceNotFoundException(String.format(ErrorMessage.USER_NOT_FOUND_MESSAGE, email)));
-		return user;
-	}
-
-//------------ convert roles------------------
-	public Set<Role> convertRoles(Set<String> pRoles) {
-		Set<Role> roles = new HashSet<>();
-
-		if (pRoles == null) {
-			Role userRole = roleService.findByType(RoleType.ROLE_ANONYMOUS);
-			roles.add(userRole);
-		} else {
-			pRoles.forEach(roleStr -> {
-				if (roleStr.equals(RoleType.ROLE_ADMIN.getName())) { // Administrator
-					Role adminRole = roleService.findByType(RoleType.ROLE_ADMIN);
-					roles.add(adminRole);
-
-				} else {
-					Role userRole = roleService.findByType(RoleType.ROLE_ANONYMOUS);
-					roles.add(userRole);
-				}
-			});
+		if (email == null || email.isBlank()) {
+			throw new ResourceNotFoundException(ErrorMessage.USER_NOT_FOUND_MESSAGE);
 		}
 
+		String normalizedEmail = email.trim();
+
+		return userRepository.findByEmail(normalizedEmail).orElseThrow(() -> new ResourceNotFoundException(
+				String.format(ErrorMessage.USER_NOT_FOUND_MESSAGE, normalizedEmail)));
+	}
+
+	// ---------------- CONVERT ROLES ----------------
+
+	public Set<Role> convertRoles(Set<String> requestedRoles) {
+
+		Set<Role> roles = new HashSet<>();
+
+		Role anonymousRole = roleService.findByType(RoleType.ROLE_ANONYMOUS);
+
+		roles.add(anonymousRole);
+
+		// İstemciden gelen ADMIN veya MANAGER rolü kabul edilmez.
 		return roles;
 	}
-	
-	
+
+	// ---------------- DELETE USER IMAGE ----------------
+
+	@Transactional
 	public void deleteUserImageById(String imageId) {
-		
-	    User user = userMapper.userDTOToUser(findUserProfile()); 
 
-	    if (user.getMyImages().removeIf(img -> img.getId().equalsIgnoreCase(imageId))) {
-	        imageService.removeById(imageId); 
-	        userRepository.save(user); 
-	        
-	    } else {
-	        throw new BadRequestException(ErrorMessage.IMAGE_NOT_FOUND_MESSAGE);
-	        
-	    }
+		if (imageId == null || imageId.isBlank()) {
+			throw new BadRequestException("Görsel ID boş olamaz.");
+		}
+
+		User user = getCurrentUser();
+
+		if (user.getMyImages() == null
+				|| !user.getMyImages().removeIf(image -> image != null && imageId.equalsIgnoreCase(image.getId()))) {
+			throw new BadRequestException(ErrorMessage.IMAGE_NOT_FOUND_MESSAGE);
+		}
+
+		Image profileImage = user.getProfileImage();
+
+		if (profileImage != null && imageId.equalsIgnoreCase(profileImage.getId())) {
+			user.setProfileImage(null);
+		}
+
+		userRepository.save(user);
+
+		// Görselin veritabanından silinmesi ImageService ve
+		// entity ilişkileri kontrol edildikten sonra yapılmalıdır.
 	}
-	
-
-//	public Set<Image> findImagesByUserId(Long userId) {
-//		 return userRepository.findUserImages(userId);
-//		
-//	}
-
 }

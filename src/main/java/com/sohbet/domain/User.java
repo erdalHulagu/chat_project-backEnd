@@ -94,11 +94,10 @@ public class User {
 	private Set<Role> roles = new HashSet<>();
 
 	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-	@JoinTable(
-	    name = "user_images", // Ara tablo adı
-	    joinColumns = @JoinColumn(name = "user_id"), // User tablosundan ilişki
-	    inverseJoinColumns = @JoinColumn(name = "image_id") // Image tablosundan ilişki
-	    
+	@JoinTable(name = "user_images", // Ara tablo adı
+			joinColumns = @JoinColumn(name = "user_id"), // User tablosundan ilişki
+			inverseJoinColumns = @JoinColumn(name = "image_id") // Image tablosundan ilişki
+
 	)
 	private Set<Image> myImages = new HashSet<>();
 
@@ -106,7 +105,6 @@ public class User {
 	@JoinColumn(name = "profile_image_id")
 	@JsonIgnore
 	private Image profileImage;
-	
 
 	@OneToMany(orphanRemoval = true, mappedBy = "user", fetch = FetchType.LAZY)
 	private List<Message> messages = new ArrayList<>();
@@ -121,9 +119,7 @@ public class User {
 	private Set<Chat> chatAdmins = new HashSet<>();
 
 	@ManyToMany
-	@JoinTable(name = "user_friends",
-	           joinColumns = @JoinColumn(name = "user_id"),
-	           inverseJoinColumns = @JoinColumn(name = "friend_id"))
+	@JoinTable(name = "user_friends", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "friend_id"))
 	private List<User> friends = new ArrayList<>();
 
 //    

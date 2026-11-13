@@ -10,8 +10,9 @@ import io.swagger.v3.oas.annotations.security.SecurityScheme;
 
 @Configuration
 //API nin ismi Furkan Chat API olacağını ve Bearer token kullanılacağını söyledik
-@OpenAPIDefinition(info=@Info(title="Furkan Chat API", version="1.0.0"),
-																	security=@SecurityRequirement(name="Bearer"))
+@OpenAPIDefinition(info=@Info(title="Furkan Chat API", 
+                              version="1.0.0"),
+							  security=@SecurityRequirement(name="Bearer"))
 
 @SecurityScheme(name="Bearer", type=SecuritySchemeType.HTTP,scheme="Bearer")
 public class OpenAPIConfig {

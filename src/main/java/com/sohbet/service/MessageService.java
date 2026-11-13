@@ -1,9 +1,18 @@
+
 package com.sohbet.service;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
+import java.util.Objects;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.sohbet.DTO.MessageDTO;
 import com.sohbet.domain.Chat;
 import com.sohbet.domain.Message;
@@ -11,119 +20,182 @@ import com.sohbet.domain.User;
 import com.sohbet.exception.BadRequestException;
 import com.sohbet.exception.ResourceNotFoundException;
 import com.sohbet.exception.message.ErrorMessage;
-import com.sohbet.mapper.ChatMapper;
 import com.sohbet.mapper.MessageMapper;
-import com.sohbet.mapper.UserMapper;
-import com.sohbet.repository.ChatRepository;
 import com.sohbet.repository.MessageRepository;
-import com.sohbet.repository.UserRepository;
 import com.sohbet.request.SendMessageRequest;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.security.access.AccessDeniedException;
 
 @Service
+@Transactional
 public class MessageService {
-	@Autowired
-	private MessageRepository messageRepository;
-	
-	@Autowired
-	private UserService userService;
-	
-	@Autowired
-	private ChatService chatService;
-	
-	@Autowired
-	private UserMapper userMapper;
-	
-	@Autowired
-	private ChatMapper chatMapper;
-	
-	@Autowired
-	private MessageMapper messageMapper;
-	@Autowired
-	private ChatRepository chatRepository;
-	@Autowired
-	private UserRepository userRepository;
 
+    private static final int MAX_MESSAGE_LENGTH = 5000;
+    private static final int MESSAGE_PAGE_SIZE = 20;
 
-	
+    private final MessageRepository messageRepository;
+    private final UserService userService;
+    private final ChatService chatService;
+    private final MessageMapper messageMapper;
 
-	// --------------- send message------------------------
-	public Message sendMessage(User user, SendMessageRequest sendMessageRequest) {
+    public MessageService(
+            MessageRepository messageRepository,
+            UserService userService,
+            ChatService chatService,
+            MessageMapper messageMapper) {
 
-		
-		User usrToMessage = userService.getUserById(sendMessageRequest.getUserId());
-		
+        this.messageRepository = messageRepository;
+        this.userService = userService;
+        this.chatService = chatService;
+        this.messageMapper = messageMapper;
+    }
 
-		Chat chat = chatService.findChatById(sendMessageRequest.getChatId());
-		
-		
-		Message message = new Message();
-		message.setUser(usrToMessage);
-		message.setChat(chat);
-		message.setContent(sendMessageRequest.getContent());
-		message.setCreateAt(LocalDateTime.now());
-		user.getMessages().add(message);
-		chat.getMessages().add(message);
-		//Burayi update icin yapmak lazim fakat sikinti cikariyor images ile ilgili
-		chatRepository.save(chat);
-		userRepository.save(user);
-		
-		Message newMessage = messageRepository.save(message);
-		
-		return newMessage;
+    // Mesaj gönder
+    public Message sendMessage(SendMessageRequest request) {
 
-	}
+        validateMessageRequest(request);
 
-	// --------------------get chats messages--------------------
-	public List<MessageDTO> getChatMessages(Long chatId, User user) {
+        User authenticatedUser = userService.getCurrentUser();
 
-		
-		Chat chat = chatService.findChatById(chatId);
-		
-		
-		
-         boolean  isUserCreated =chat.getCreatedBy().getId().equals(user.getId());
-		if (!isUserCreated) {
-			throw new BadRequestException(String.format(ErrorMessage.NO_PERMISSION_MESSAGE, user.getFirstName()+" "+user.getLastName()));
-		}
+        Chat chat = chatService.findChatById(request.getChatId());
 
-		Pageable pageable = PageRequest.of(0, 20); // İlk 20 mesaj
-	    Page<Message> messages = messageRepository.findByChatId(chat.getId(), pageable);
+        checkChatMembership(chat, authenticatedUser);
 
-	    return messageMapper.messageToMessageDTOList(messages.getContent());
+        String content = request.getContent().trim();
 
-		
-	}
+        Message message = new Message();
+        message.setUser(authenticatedUser);
+        message.setChat(chat);
+        message.setContent(content);
+        message.setCreateAt(LocalDateTime.now());
 
-	// ------------------ get message by id-----------------
+        return messageRepository.save(message);
+    }
 
-	public MessageDTO findMessageById(Long id) {
-		Message message = getMessageById(id);
+    // Sohbet mesajlarını getir
+    @Transactional(readOnly = true)
+    public List<MessageDTO> getChatMessages(Long chatId) {
 
-		MessageDTO messageDTO = messageMapper.messageToMessageDTO(message);
-		return messageDTO;
-	}
+        if (chatId == null) {
+            throw new IllegalArgumentException("Sohbet ID boş olamaz.");
+        }
 
-	// ------------------ delete message-----------------
-	public void deleteMessage(Long id, User user) {
-		Message message = getMessageById(id);
+        User authenticatedUser = userService.getCurrentUser();
 
-		if (message.getUser().getId().equals(user.getId())) {
-			messageRepository.delete(message);
-		}
+        Chat chat = chatService.findChatById(chatId);
 
-		throw new ResourceNotFoundException(String.format(ErrorMessage.RESOURCE_NOT_FOUND_MESSAGE, id));
-	}
+        checkChatMembership(chat, authenticatedUser);
 
-	// --------- method find by id-------------
-	public Message getMessageById(Long id) {
-		Message message = messageRepository.findById(id)
-				.orElseThrow(() -> new ResourceNotFoundException(String.format(ErrorMessage.MESSAGE_NOT_FOUND, id)));
+        Pageable pageable = PageRequest.of(
+                0,
+                MESSAGE_PAGE_SIZE,
+                Sort.by(Sort.Direction.DESC, "createAt")
+        );
 
-		return message;
-	}
+        Page<Message> messages =
+                messageRepository.findByChatId(chat.getId(), pageable);
 
+        return messageMapper.messageToMessageDTOList(messages.getContent());
+    }
+
+    // ID ile mesaj getir
+    @Transactional(readOnly = true)
+    public MessageDTO findMessageById(Long id) {
+
+        User authenticatedUser = userService.getCurrentUser();
+
+        Message message = getMessageById(id);
+
+        checkChatMembership(message.getChat(), authenticatedUser);
+
+        return messageMapper.messageToMessageDTO(message);
+    }
+
+    // Mesaj sil
+    public void deleteMessage(Long id) {
+
+        User authenticatedUser = userService.getCurrentUser();
+
+        Message message = getMessageById(id);
+
+        if (message.getUser() == null
+                || !Objects.equals(
+                        message.getUser().getId(),
+                        authenticatedUser.getId())) {
+
+            throw new AccessDeniedException(
+                    "Yalnızca kendi mesajınızı silebilirsiniz."
+            );
+        }
+
+        messageRepository.delete(message);
+    }
+
+    // ID ile mesaj bul
+    @Transactional(readOnly = true)
+    public Message getMessageById(Long id) {
+
+        if (id == null) {
+            throw new IllegalArgumentException("Mesaj ID boş olamaz.");
+        }
+
+        return messageRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        String.format(ErrorMessage.MESSAGE_NOT_FOUND, id)
+                ));
+    }
+
+    // Mesaj doğrulama
+    private void validateMessageRequest(SendMessageRequest request) {
+
+        if (request == null || request.getChatId() == null) {
+            throw new IllegalArgumentException(
+                    "Geçerli bir sohbet seçilmelidir."
+            );
+        }
+
+        if (request.getContent() == null
+                || request.getContent().isBlank()) {
+
+            throw new IllegalArgumentException(
+                    "Mesaj içeriği boş olamaz."
+            );
+        }
+
+        if (request.getContent().trim().length() > MAX_MESSAGE_LENGTH) {
+            throw new IllegalArgumentException(
+                    "Mesaj en fazla 5000 karakter olabilir."
+            );
+        }
+    }
+
+    // Sohbet üyeliği kontrolü
+    private void checkChatMembership(Chat chat, User user) {
+
+        if (chat == null || user == null || user.getId() == null) {
+            throw new BadRequestException(
+                    ErrorMessage.NO_PERMISSION_MESSAGE
+            );
+        }
+
+        boolean isMember = chat.getUsers() != null
+                && chat.getUsers().stream()
+                .anyMatch(member ->
+                        Objects.equals(member.getId(), user.getId()));
+
+        boolean isAdmin = chat.getAdmins() != null
+                && chat.getAdmins().stream()
+                .anyMatch(admin ->
+                        Objects.equals(admin.getId(), user.getId()));
+
+        boolean isCreator = chat.getCreatedBy() != null
+                && Objects.equals(
+                        chat.getCreatedBy().getId(),
+                        user.getId()
+                );
+
+        if (!isMember && !isAdmin && !isCreator) {
+            throw new BadRequestException(
+                    ErrorMessage.NO_PERMISSION_MESSAGE
+            );
+        }
+    }
 }

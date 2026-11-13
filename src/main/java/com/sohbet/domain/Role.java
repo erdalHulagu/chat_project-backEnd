@@ -1,3 +1,4 @@
+
 package com.sohbet.domain;
 
 import com.sohbet.enums.RoleType;
@@ -19,27 +20,20 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "t_role")
 @Entity
+@Table(name = "t_role")
 public class Role {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer id; // 1- customer / 2 admin
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
     @Enumerated(EnumType.STRING)
-    @Column(length = 20, nullable = false)
+    @Column(length = 20, nullable = false, unique = true)
     private RoleType type;
 
     @Override
     public String toString() {
-        return "Role [id=" + id + ", name=" + type + "]";
+        return "Role [id=" + id + ", type=" + type + "]";
     }
-
-	
-	
-	
-	
-	
-
 }

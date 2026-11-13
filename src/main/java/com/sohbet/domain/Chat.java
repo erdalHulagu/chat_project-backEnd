@@ -5,14 +5,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
-import com.sohbet.request.AdminUserUpdateRequest;
-
 import jakarta.persistence.CascadeType;
-import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
-import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -27,9 +21,13 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "chat")
@@ -67,8 +65,7 @@ public class Chat {
 	@JoinColumn(name = "chat_profile_image_id", referencedColumnName = "id", nullable = true)
 	private Image chatProfileImage;
 
-	@ElementCollection // Image yerine sadece görüntü URL'lerini saklamak için basit bir koleksiyon
-	@CollectionTable(name = "chat_images", joinColumns = @JoinColumn(name = "chat_id"))
-	@Column(name = "image_url")
+	@ManyToMany(fetch = FetchType.LAZY)
+	@JoinTable(name = "chat_images", joinColumns = @JoinColumn(name = "chat_id"), inverseJoinColumns = @JoinColumn(name = "image_id"))
 	private Set<Image> chatImage = new HashSet<>();
 }

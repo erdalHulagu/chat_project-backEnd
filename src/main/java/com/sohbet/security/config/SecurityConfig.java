@@ -1,165 +1,182 @@
+
 package com.sohbet.security.config;
 
+import java.util.Arrays;
+import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.kafka.KafkaProperties.Admin;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.builders.WebSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.transaction.annotation.EnableTransactionManagement;
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import com.sohbet.security.jwt.AuthTokenFilter;
-
-
 
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
-@EnableTransactionManagement
 public class SecurityConfig {
-	
-	@Autowired
-	private UserDetailsService userDetailsService;
 
-	 @Bean
-	    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-	        http.csrf(AbstractHttpConfigurer::disable)
-	            .sessionManagement(sessionManagement -> sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-	            .authorizeHttpRequests(authorizeRequests -> authorizeRequests
-	                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-	                .requestMatchers(
-	                    "/login",
-	                    "/register",
-	                    "/register/**",
-	                    "/chats/dummy",
-	                    "/users/**",
-//	                    "/users/userImages/**",
-	                    "/files/download/**",
-	                    "/chats/single",
-	                    "/chats/single/**",
-	                    "/chats/**",
-	                    "/actuator/info",
-	                    "/actuator/health",
-	                    "images/**"
-	                ).permitAll()
-	                .anyRequest().authenticated()
-	            )
-	            .addFilterBefore(authTokenFilter(), UsernamePasswordAuthenticationFilter.class);
-	        
-	        return http.build();
-	    }
-    //*************** cors Ayarları ****************************
-    
-	  @Bean
-	    public WebMvcConfigurer corsConfigurer() {
-	        return new WebMvcConfigurer() {
-	            @Override
-	            public void addCorsMappings(CorsRegistry registry) {
-	                registry.addMapping("/**")
-	                        .allowedOrigins("*")
-	                        .allowedHeaders("*")
-	                        .allowedMethods("*");
-	            }
-	        };
-	    }
-    
-    //*******************SWAGGER***********************
-    
-    private static final String [] AUTH_WHITE_LIST= {
-			"/v3/api-docs/**", // swagger
-			"swagger-ui.html", //swagger
-			"/swagger-ui/**", // swagger
-			"/",
-			"index.html",
-			"/images/**",
-			"/css/**",
-			"/js/**"
-	};
+    private final UserDetailsService userDetailsService;
 
-	// yukardaki static listeyi de giriş izni veriyoruz, boiler plate
-    @Bean
-	public WebSecurityCustomizer webSecurityCustomizer() {
-		WebSecurityCustomizer customizer=new WebSecurityCustomizer() {
-			@Override
-			public void customize(WebSecurity web) {
-				web.ignoring().requestMatchers(AUTH_WHITE_LIST);
-			}
-		};
-		return customizer;
-	}
+    @Value("${app.cors.allowed-origins:http://localhost:3000,http://localhost:5173}")
+    private String allowedOrigins;
 
-    
-
-    
-    
-    @Bean
-    public AuthTokenFilter authTokenFilter() {
-    	return new AuthTokenFilter();
-    }
-    
-    
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-    	return new BCryptPasswordEncoder(10);
-    }
-//    
-//    @Bean
-//    public AuthenticationProvider  authProvider() {
-//    	DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider();
-//    	authenticationProvider.setUserDetailsService(userDetailsService);
-//    	authenticationProvider.setPasswordEncoder(passwordEncoder());
-//    	
-//    	return authenticationProvider;
-//    	
-//    }
-    @Bean
-    public DaoAuthenticationProvider authProvider() {
-        DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider();
-        authenticationProvider.setUserDetailsService(userDetailsService);
-        authenticationProvider.setPasswordEncoder(passwordEncoder());
-        return authenticationProvider;
+    public SecurityConfig(UserDetailsService userDetailsService) {
+        this.userDetailsService = userDetailsService;
     }
 
-//    
-//    @Bean
-//    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
-//        return config.getAuthenticationManager();
-//    }
-    
+    // ------------------------------------------------
+    // SECURITY FILTER CHAIN
+    // ------------------------------------------------
+
     @Bean
-    public AuthenticationManager authManager(HttpSecurity http) throws Exception {
-        return http.getSharedObject(AuthenticationManagerBuilder.class)
-                   .authenticationProvider(authProvider())
-                   .build();
+    public SecurityFilterChain filterChain(
+            HttpSecurity http,
+            AuthTokenFilter authTokenFilter,
+            DaoAuthenticationProvider authProvider) throws Exception {
+
+        http
+            .csrf(AbstractHttpConfigurer::disable)
+
+            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+
+            .sessionManagement(session ->
+                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            )
+
+            .authenticationProvider(authProvider)
+
+            .authorizeHttpRequests(auth -> auth
+
+                // CORS preflight
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
+                // Login ve kayıt
+                .requestMatchers(
+                    "/login",
+                    "/register",
+                    "/register/**"
+                ).permitAll()
+
+                // Swagger
+                .requestMatchers(
+                    "/v3/api-docs/**",
+                    "/swagger-ui.html",
+                    "/swagger-ui/**",
+                    "/"
+                ).permitAll()
+
+                // Actuator
+                .requestMatchers(
+                    "/actuator/health",
+                    "/actuator/info"
+                ).permitAll()
+
+                // Görsellerin görüntülenmesi
+                // Upload ve delete işlemleri authentication gerektirir.
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/images/display/**",
+                    "/images/download/**"
+                ).permitAll()
+
+                // Diğer bütün endpoint'ler authentication gerektirir.
+                .anyRequest().authenticated()
+            )
+
+            .addFilterBefore(
+                authTokenFilter,
+                UsernamePasswordAuthenticationFilter.class
+            );
+
+        return http.build();
     }
 
-    
+    // ------------------------------------------------
+    // CORS CONFIGURATION
+    // ------------------------------------------------
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        List<String> origins = Arrays.stream(allowedOrigins.split(","))
+                .map(String::trim)
+                .filter(origin -> !origin.isEmpty())
+                .toList();
+
+        configuration.setAllowedOrigins(origins);
+
+        configuration.setAllowedMethods(
+            List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+        );
+
+        configuration.setAllowedHeaders(
+            List.of("Authorization", "Content-Type", "Accept", "Origin")
+        );
+
+        configuration.setExposedHeaders(
+            List.of("Authorization", "Content-Disposition")
+        );
+
+        configuration.setAllowCredentials(false);
+
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/**", configuration);
+
+        return source;
     }
-    
-    
 
-	
-	
-	
-	
+    // ------------------------------------------------
+    // AUTHENTICATION PROVIDER
+    // ------------------------------------------------
 
+    @Bean
+    public DaoAuthenticationProvider authProvider(
+            UserDetailsService userDetailsService,
+            PasswordEncoder passwordEncoder) {
 
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+
+        provider.setUserDetailsService(userDetailsService);
+        provider.setPasswordEncoder(passwordEncoder);
+
+        return provider;
+    }
+
+    // ------------------------------------------------
+    // AUTHENTICATION MANAGER
+    // ------------------------------------------------
+
+    @Bean
+    public AuthenticationManager authManager(
+            AuthenticationConfiguration configuration) throws Exception {
+
+        return configuration.getAuthenticationManager();
+    }
+
+    // ------------------------------------------------
+    // JWT FILTER
+    // ------------------------------------------------
+
+   
+}

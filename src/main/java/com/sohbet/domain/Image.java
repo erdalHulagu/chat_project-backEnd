@@ -48,7 +48,7 @@ public class Image {
 	    this.name = name;
 	    this.type = type;
 	    this.imageData = imageData;
-	    this.length = (imageData != null && imageData.getData() != null) ? imageData.getData().length : 0;
+	    this.length = (imageData != null && imageData.getData() != null) ? imageData.getData().length : 0; //ternary
 
 	}
 	
