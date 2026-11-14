@@ -32,14 +32,15 @@ import com.sohbet.repository.UserRepository;
 import com.sohbet.request.AdminUserUpdateRequest;
 import com.sohbet.request.GroupChatRequest;
 
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 
 @Service
 public class ChatService {
 
 	@Autowired
-	private ChatRepository chatRepository; 
-											
+	private ChatRepository chatRepository;
+
 	@Autowired
 	private UserService userService;
 
@@ -54,7 +55,6 @@ public class ChatService {
 
 	@Autowired
 	private UserRepository userRepository;
-
 
 	public ChatDTO createSingleChat(Long userId) {
 
@@ -82,14 +82,15 @@ public class ChatService {
 		chat.setAdmins(adminSet);
 		chat.getUsers().addAll(users);
 		chat.setIsGroup(false);
-		
 
-	Chat newChat=chatRepository.save(chat);
+		Chat newChat = chatRepository.save(chat);
 		return chatMapper.chatToChatDTO(newChat);
 
 	}
 
 	// -------------------- create chat with user-----------------
+
+	@Transactional
 	public ChatDTO createChat(Long userId) {
 
 		UserDTO currentUserDTO = userService.findUserProfile();
@@ -97,31 +98,30 @@ public class ChatService {
 
 		User user = userService.getUserById(userId);
 
-		Chat isChatExist = chatRepository.findSingleChatByUserIds(currentUser, user);
-
-		if (isChatExist != null) {
-			ChatDTO chatDTO = chatMapper.chatToChatDTO(isChatExist);
-			return chatDTO;
+		// Kendisiyle sohbet oluşturulmasını engelle.
+		if (currentUser.getId().equals(user.getId())) {
+			throw new IllegalArgumentException("You cannot create a chat with yourself.");
 		}
 
+		// Mevcut sohbeti kontrol et.
+		Chat existingChat = chatRepository.findSingleChatByUserIds(currentUser, user);
+
+		if (existingChat != null) {
+			return chatMapper.chatToChatDTO(existingChat);
+		}
+
+		// Yeni birebir sohbet oluştur.
 		Chat chat = new Chat();
+
 		chat.setCreatedBy(currentUser);
 		chat.setIsGroup(false);
-		
-		if (currentUser.getId().equals(user.getId())) {
+		chat.setChatName(currentUser.getFirstName() + "-" + user.getFirstName());
 
-			chat.getAdmins().add(currentUser);
-
-		}
-		
-
-		// Chat name kontrolü
-		if (chat.getChatName() == null || chat.getChatName().isEmpty()) {
-			chat.setChatName(currentUser.getFirstName() + "-" + user.getFirstName());
-		}
+		chat.getUsers().add(currentUser);
+		chat.getUsers().add(user);
 
 		chatRepository.save(chat);
-	
+
 		return chatMapper.chatToChatDTO(chat);
 	}
 
@@ -171,8 +171,6 @@ public class ChatService {
 		chat.setCreatedBy(user);
 		chat.getAdmins().add(user);
 		chat.getUsers().add(user);
-		
-		
 
 		// Kullanıcıların adlarını ve ID'lerini tek bir döngüde işleyelim
 
