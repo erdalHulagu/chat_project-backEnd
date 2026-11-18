@@ -1,5 +1,7 @@
 package com.sohbet.request;
 
+import com.sohbet.domain.Image;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -26,5 +28,7 @@ public class UpdateUserRequest {
 	private String address;
 	
 	private String postCode;
+	
+	private String imageId;
 
 }

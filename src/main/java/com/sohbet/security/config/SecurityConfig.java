@@ -16,7 +16,6 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -41,10 +40,6 @@ public class SecurityConfig {
         this.userDetailsService = userDetailsService;
     }
 
-    // ------------------------------------------------
-    // SECURITY FILTER CHAIN
-    // ------------------------------------------------
-
     @Bean
     public SecurityFilterChain filterChain(
             HttpSecurity http,
@@ -63,18 +58,14 @@ public class SecurityConfig {
             .authenticationProvider(authProvider)
 
             .authorizeHttpRequests(auth -> auth
-
-                // CORS preflight
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                // Login ve kayıt
                 .requestMatchers(
                     "/login",
                     "/register",
                     "/register/**"
                 ).permitAll()
 
-                // Swagger
                 .requestMatchers(
                     "/v3/api-docs/**",
                     "/swagger-ui.html",
@@ -82,21 +73,19 @@ public class SecurityConfig {
                     "/"
                 ).permitAll()
 
-                // Actuator
                 .requestMatchers(
                     "/actuator/health",
                     "/actuator/info"
                 ).permitAll()
 
-                // Görsellerin görüntülenmesi
-                // Upload ve delete işlemleri authentication gerektirir.
                 .requestMatchers(
                     HttpMethod.GET,
                     "/images/display/**",
                     "/images/download/**"
                 ).permitAll()
 
-                // Diğer bütün endpoint'ler authentication gerektirir.
+                .requestMatchers("/ws", "/ws/**").permitAll()
+
                 .anyRequest().authenticated()
             )
 
@@ -107,10 +96,6 @@ public class SecurityConfig {
 
         return http.build();
     }
-
-    // ------------------------------------------------
-    // CORS CONFIGURATION
-    // ------------------------------------------------
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
@@ -136,7 +121,8 @@ public class SecurityConfig {
             List.of("Authorization", "Content-Disposition")
         );
 
-        configuration.setAllowCredentials(false);
+        // SockJS bağlantısı için credentials izni gerekli.
+        configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
@@ -145,10 +131,6 @@ public class SecurityConfig {
 
         return source;
     }
-
-    // ------------------------------------------------
-    // AUTHENTICATION PROVIDER
-    // ------------------------------------------------
 
     @Bean
     public DaoAuthenticationProvider authProvider(
@@ -163,20 +145,10 @@ public class SecurityConfig {
         return provider;
     }
 
-    // ------------------------------------------------
-    // AUTHENTICATION MANAGER
-    // ------------------------------------------------
-
     @Bean
     public AuthenticationManager authManager(
             AuthenticationConfiguration configuration) throws Exception {
 
         return configuration.getAuthenticationManager();
     }
-
-    // ------------------------------------------------
-    // JWT FILTER
-    // ------------------------------------------------
-
-   
 }

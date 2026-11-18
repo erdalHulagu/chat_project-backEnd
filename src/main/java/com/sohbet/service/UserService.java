@@ -115,46 +115,72 @@ public class UserService {
 
 	// ---------------- UPDATE USER ----------------
 
-	@Transactional
-	public UserDTO updateUser(UpdateUserRequest request) {
+	
+@Transactional
+public UserDTO updateUser(UpdateUserRequest request) {
 
-		if (request == null) {
-			throw new BadRequestException(ErrorMessage.User_CANNAT_BE_NULL);
-		}
+    if (request == null) {
+        throw new BadRequestException(ErrorMessage.User_CANNAT_BE_NULL);
+    }
 
-		User user = getCurrentUser();
+    User user = getCurrentUser();
 
-		String newEmail = request.getEmail();
+    String newEmail = request.getEmail();
 
-		if (newEmail == null || newEmail.isBlank()) {
-			throw new BadRequestException(ErrorMessage.EMAIL_CANNAT_BE_NULL);
-		}
+    if (newEmail == null || newEmail.isBlank()) {
+        throw new BadRequestException(ErrorMessage.EMAIL_CANNAT_BE_NULL);
+    }
 
-		newEmail = newEmail.trim();
+    newEmail = newEmail.trim();
 
-		boolean emailChanged = !newEmail.equalsIgnoreCase(user.getEmail());
+    boolean emailChanged = !newEmail.equalsIgnoreCase(user.getEmail());
 
-		if (emailChanged && userRepository.existsByEmail(newEmail)) {
-			throw new ConflictException(String.format(ErrorMessage.EMAIL_ALREADY_EXIST_MESSAGE, newEmail));
-		}
+    if (emailChanged && userRepository.existsByEmail(newEmail)) {
+        throw new ConflictException(
+            String.format(ErrorMessage.EMAIL_ALREADY_EXIST_MESSAGE, newEmail)
+        );
+    }
 
-		user.setFirstName(request.getFirstName());
-		user.setLastName(request.getLastName());
-		user.setAddress(request.getAddress());
-		user.setPhone(request.getPhone());
-		user.setPostCode(request.getPostCode());
+    user.setFirstName(request.getFirstName());
+    user.setLastName(request.getLastName());
+    user.setAddress(request.getAddress());
+    user.setPhone(request.getPhone());
+    user.setPostCode(request.getPostCode());
 
-		if (emailChanged) {
-			user.setEmail(newEmail);
-		}
+    if (emailChanged) {
+        user.setEmail(newEmail);
+    }
 
-		// Parola ve roller bu metot üzerinden değiştirilemez.
-		user.setUpdateAt(LocalDateTime.now());
+    // Profil fotoğrafı gönderilmişse güncelle
+    String imageId = request.getImageId();
 
-		User savedUser = userRepository.save(user);
+    if (imageId != null && !imageId.isBlank()) {
 
-		return userMapper.userToUserDto(savedUser);
-	}
+        Image image = imageService.getImageById(imageId);
+
+        List<User> imageOwners = userRepository.findUserByImageId(image.getId());
+
+        for (User owner : imageOwners) {
+            if (!user.getId().equals(owner.getId())) {
+                throw new ConflictException(ErrorMessage.IMAGE_USED_MESSAGE);
+            }
+        }
+
+        if (user.getMyImages() == null) {
+            user.setMyImages(new HashSet<>());
+        }
+
+        user.setProfileImage(image);
+        user.getMyImages().add(image);
+    }
+
+    user.setUpdateAt(LocalDateTime.now());
+
+    User savedUser = userRepository.save(user);
+
+    return userMapper.userToUserDto(savedUser);
+}
+
 
 	// ---------------- UPDATE PROFILE IMAGE ----------------
 

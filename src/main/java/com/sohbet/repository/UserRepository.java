@@ -42,6 +42,9 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findUserById(@Param("id") Long id);
 
     // İsme göre kullanıcı arar.
-    @Query("SELECT u FROM User u WHERE u.firstName = :firstName")
-    List<User> searchUsersByUserName(@Param("firstName") String firstName);
+    @Query("""
+    	    SELECT u FROM User u
+    	    WHERE LOWER(u.firstName) LIKE LOWER(CONCAT('%', :firstName, '%'))
+    	""")
+    	List<User> searchUsersByUserName(@Param("firstName") String firstName);
 }

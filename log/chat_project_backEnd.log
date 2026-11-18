@@ -1,20 +1,20 @@
-2026-11-14 14:18:56.111 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 8527 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
-2026-11-14 14:18:56.119 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
-2026-11-14 14:18:56.136 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
-2026-11-14 14:19:23.317 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
-2026-11-14 14:19:24.014 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-14 14:19:26.645 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@66e7424a, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@6d403084, org.springframework.security.web.context.SecurityContextHolderFilter@55a2b20d, org.springframework.security.web.header.HeaderWriterFilter@531278a, org.springframework.web.filter.CorsFilter@51587bab, org.springframework.security.web.authentication.logout.LogoutFilter@2b4b19cd, com.sohbet.security.jwt.AuthTokenFilter@3ff732c2, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@3f553d24, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@1df5bf4a, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@5ce4193e, org.springframework.security.web.session.SessionManagementFilter@120a3054, org.springframework.security.web.access.ExceptionTranslationFilter@71287f0d, org.springframework.security.web.access.intercept.AuthorizationFilter@59ba42d0]
-2026-11-14 14:19:28.449 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
-2026-11-14 14:19:28.450 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@5b86553d]]
-2026-11-14 14:19:28.451 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
-2026-11-14 14:19:28.493 INFO  [restartedMain] com.sohbet.Application - Started Application in 33.149 seconds (process running for 35.352)
-2026-11-14 14:19:30.374 INFO  [RMI TCP Connection(3)-127.0.0.1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-14 14:19:30.378 INFO  [RMI TCP Connection(3)-127.0.0.1] o.s.web.servlet.DispatcherServlet - Completed initialization in 3 ms
-2026-11-14 14:20:27.082 INFO  [MessageBroker-1] o.s.w.s.c.WebSocketMessageBrokerStats - WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 1, active threads = 1, queued tasks = 0, completed tasks = 0]
-2026-11-14 14:29:39.808 INFO  [Thread-5] org.springframework.web.SimpLogging - Stopping...
-2026-11-14 14:29:39.816 INFO  [Thread-5] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@5b86553d]]
-2026-11-14 14:29:39.817 INFO  [Thread-5] org.springframework.web.SimpLogging - Stopped.
-2026-11-14 14:29:39.879 WARN  [Thread-5] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-1 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+2026-11-18 16:00:37.436 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 672 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
+2026-11-18 16:00:37.442 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
+2026-11-18 16:00:37.446 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
+2026-11-18 16:00:44.497 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
+2026-11-18 16:00:44.846 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-18 16:00:45.861 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@517eba75, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@2a7899bf, org.springframework.security.web.context.SecurityContextHolderFilter@82bbca7, org.springframework.security.web.header.HeaderWriterFilter@1d3cc139, org.springframework.web.filter.CorsFilter@74b74d14, org.springframework.security.web.authentication.logout.LogoutFilter@1579beb6, com.sohbet.security.jwt.AuthTokenFilter@d178c3e, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1cc77978, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@612c0b68, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@73903e3b, org.springframework.security.web.session.SessionManagementFilter@7d5f9c73, org.springframework.security.web.access.ExceptionTranslationFilter@13dd2182, org.springframework.security.web.access.intercept.AuthorizationFilter@191c5c31]
+2026-11-18 16:00:46.392 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
+2026-11-18 16:00:46.393 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@50bc8c43]]
+2026-11-18 16:00:46.394 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
+2026-11-18 16:00:46.417 INFO  [restartedMain] com.sohbet.Application - Started Application in 9.671 seconds (process running for 11.128)
+2026-11-18 16:00:47.358 INFO  [RMI TCP Connection(3)-127.0.0.1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-18 16:00:47.365 INFO  [RMI TCP Connection(3)-127.0.0.1] o.s.web.servlet.DispatcherServlet - Completed initialization in 6 ms
+2026-11-18 16:01:45.917 INFO  [MessageBroker-1] o.s.w.s.c.WebSocketMessageBrokerStats - WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 1, active threads = 1, queued tasks = 0, completed tasks = 0]
+2026-11-18 16:15:29.650 INFO  [Thread-5] org.springframework.web.SimpLogging - Stopping...
+2026-11-18 16:15:29.668 INFO  [Thread-5] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@50bc8c43]]
+2026-11-18 16:15:29.673 INFO  [Thread-5] org.springframework.web.SimpLogging - Stopped.
+2026-11-18 16:15:29.916 WARN  [Thread-5] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-1 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
  java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
  java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
  java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
@@ -24,20 +24,21 @@
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
  java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-14 14:29:40.557 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 8527 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
-2026-11-14 14:29:40.558 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
-2026-11-14 14:29:40.558 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
-2026-11-14 14:29:45.691 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
-2026-11-14 14:29:45.919 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-14 14:29:46.973 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7e6820be, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@64abf839, org.springframework.security.web.context.SecurityContextHolderFilter@2c9643bb, org.springframework.security.web.header.HeaderWriterFilter@fd39281, org.springframework.web.filter.CorsFilter@1c772f2e, org.springframework.security.web.authentication.logout.LogoutFilter@672faec4, com.sohbet.security.jwt.AuthTokenFilter@58f9b27a, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@5666b6aa, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@4532717d, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4b68135d, org.springframework.security.web.session.SessionManagementFilter@257dc74, org.springframework.security.web.access.ExceptionTranslationFilter@139d22e9, org.springframework.security.web.access.intercept.AuthorizationFilter@52f0a70a]
-2026-11-14 14:29:47.239 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
-2026-11-14 14:29:47.239 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@169c6680]]
-2026-11-14 14:29:47.240 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
-2026-11-14 14:29:47.256 INFO  [restartedMain] com.sohbet.Application - Started Application in 6.824 seconds (process running for 654.081)
-2026-11-14 14:29:48.634 INFO  [Thread-7] org.springframework.web.SimpLogging - Stopping...
-2026-11-14 14:29:48.634 INFO  [Thread-7] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@169c6680]]
-2026-11-14 14:29:48.635 INFO  [Thread-7] org.springframework.web.SimpLogging - Stopped.
-2026-11-14 14:29:48.653 WARN  [Thread-7] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-2 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+2026-11-18 16:15:30.766 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 672 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
+2026-11-18 16:15:30.766 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
+2026-11-18 16:15:30.767 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
+2026-11-18 16:15:35.027 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
+2026-11-18 16:15:35.306 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-18 16:15:36.151 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@6e2e599a, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7ab8609c, org.springframework.security.web.context.SecurityContextHolderFilter@70639a72, org.springframework.security.web.header.HeaderWriterFilter@db93599, org.springframework.web.filter.CorsFilter@309949f8, org.springframework.security.web.authentication.logout.LogoutFilter@38f59ef5, com.sohbet.security.jwt.AuthTokenFilter@6d7fe1de, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@46f22a97, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@223ca2d, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@10d7c992, org.springframework.security.web.session.SessionManagementFilter@25de6049, org.springframework.security.web.access.ExceptionTranslationFilter@726899f0, org.springframework.security.web.access.intercept.AuthorizationFilter@736a6091]
+2026-11-18 16:15:36.442 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
+2026-11-18 16:15:36.443 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@19ea43a7]]
+2026-11-18 16:15:36.444 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
+2026-11-18 16:15:36.465 INFO  [restartedMain] com.sohbet.Application - Started Application in 5.798 seconds (process running for 901.161)
+2026-11-18 16:16:36.188 INFO  [MessageBroker-1] o.s.w.s.c.WebSocketMessageBrokerStats - WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 1, active threads = 1, queued tasks = 0, completed tasks = 0]
+2026-11-18 16:17:09.056 INFO  [Thread-7] org.springframework.web.SimpLogging - Stopping...
+2026-11-18 16:17:09.057 INFO  [Thread-7] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@19ea43a7]]
+2026-11-18 16:17:09.057 INFO  [Thread-7] org.springframework.web.SimpLogging - Stopped.
+2026-11-18 16:17:09.093 WARN  [Thread-7] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-2 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
  java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
  java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
  java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
@@ -47,31 +48,256 @@
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
  java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-14 14:29:48.656 WARN  [Thread-7] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-2 connection adder] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
- java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
- java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
- java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
- java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
- java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-14 14:29:49.051 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 8527 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
-2026-11-14 14:29:49.052 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
-2026-11-14 14:29:49.053 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
-2026-11-14 14:29:50.676 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
-2026-11-14 14:29:50.860 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-14 14:29:51.466 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@6f5ac180, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7dfde683, org.springframework.security.web.context.SecurityContextHolderFilter@dbcaf5f, org.springframework.security.web.header.HeaderWriterFilter@61ed74c4, org.springframework.web.filter.CorsFilter@b88d11c, org.springframework.security.web.authentication.logout.LogoutFilter@638e2777, com.sohbet.security.jwt.AuthTokenFilter@19858ff, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@7d4267aa, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@77837792, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@f920c62, org.springframework.security.web.session.SessionManagementFilter@7ed051f8, org.springframework.security.web.access.ExceptionTranslationFilter@43f66f05, org.springframework.security.web.access.intercept.AuthorizationFilter@614cba5d]
-2026-11-14 14:29:51.695 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
-2026-11-14 14:29:51.695 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@3b79e3c1]]
-2026-11-14 14:29:51.695 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
-2026-11-14 14:29:51.709 INFO  [restartedMain] com.sohbet.Application - Started Application in 2.753 seconds (process running for 658.533)
-2026-11-14 14:30:51.499 INFO  [MessageBroker-1] o.s.w.s.c.WebSocketMessageBrokerStats - WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 1, active threads = 1, queued tasks = 0, completed tasks = 0]
-2026-11-14 14:56:01.422 WARN  [HikariPool-3 housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-3 - Thread starvation or clock leap detected (housekeeper delta=10m11s266ms).
-2026-11-14 14:59:21.582 INFO  [Thread-11] org.springframework.web.SimpLogging - Stopping...
-2026-11-14 14:59:21.587 INFO  [Thread-11] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@3b79e3c1]]
-2026-11-14 14:59:21.588 INFO  [Thread-11] org.springframework.web.SimpLogging - Stopped.
-2026-11-14 14:59:21.611 WARN  [Thread-11] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-3 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+2026-11-18 16:17:09.407 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 672 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
+2026-11-18 16:17:09.407 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
+2026-11-18 16:17:09.408 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
+2026-11-18 16:17:10.350 ERROR [restartedMain] o.s.b.w.e.tomcat.TomcatStarter - Error starting Tomcat context. Exception: org.springframework.beans.factory.UnsatisfiedDependencyException. Message: Error creating bean with name 'authTokenFilter' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/security/jwt/AuthTokenFilter.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'userDetailsServiceImpl' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/security/service/UserDetailsServiceImpl.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'userService' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/service/UserService.class]: Unexpected exception during bean creation
+2026-11-18 16:17:10.355 WARN  [restartedMain] o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Unable to start web server
+2026-11-18 16:17:10.435 ERROR [restartedMain] o.s.boot.SpringApplication - Application run failed
+org.springframework.context.ApplicationContextException: Unable to start web server
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:164) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:602) ~[spring-context-6.0.10.jar:6.0.10]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:734) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:436) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:312) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1306) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1295) ~[spring-boot-3.1.1.jar:3.1.1]
+	at com.sohbet.Application.main(Application.java:10) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50) ~[spring-boot-devtools-3.1.1.jar:3.1.1]
+Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:142) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.<init>(TomcatWebServer.java:104) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getTomcatWebServer(TomcatServletWebServerFactory.java:489) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getWebServer(TomcatServletWebServerFactory.java:211) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.createWebServer(ServletWebServerApplicationContext.java:183) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:161) ~[spring-boot-3.1.1.jar:3.1.1]
+	... 13 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'authTokenFilter' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/security/jwt/AuthTokenFilter.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'userDetailsServiceImpl' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/security/service/UserDetailsServiceImpl.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'userService' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/service/UserService.class]: Unexpected exception during bean creation
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:800) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:245) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1352) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1189) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:560) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:520) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:205) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.getOrderedBeansOfType(ServletContextInitializerBeans.java:210) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:173) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:168) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAdaptableBeans(ServletContextInitializerBeans.java:153) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.<init>(ServletContextInitializerBeans.java:86) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.getServletContextInitializerBeans(ServletWebServerApplicationContext.java:261) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.selfInitialize(ServletWebServerApplicationContext.java:235) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.embedded.tomcat.TomcatStarter.onStartup(TomcatStarter.java:52) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4882) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:183) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1328) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1318) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264) ~[na:na]
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145) ~[na:na]
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:846) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:183) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1328) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1318) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264) ~[na:na]
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145) ~[na:na]
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:241) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:183) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.StandardService.startInternal(StandardService.java:428) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:183) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:919) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:183) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.startup.Tomcat.start(Tomcat.java:485) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:123) ~[spring-boot-3.1.1.jar:3.1.1]
+	... 18 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'userDetailsServiceImpl' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/security/service/UserDetailsServiceImpl.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'userService' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/service/UserService.class]: Unexpected exception during bean creation
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:800) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:245) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1352) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1189) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:560) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:520) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1417) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1337) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:888) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-6.0.10.jar:6.0.10]
+	... 59 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'userService' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/service/UserService.class]: Unexpected exception during bean creation
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:533) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1417) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1337) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:888) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-6.0.10.jar:6.0.10]
+	... 73 common frames omitted
+Caused by: java.lang.annotation.AnnotationFormatError: Duplicate annotation for class: interface org.springframework.transaction.annotation.Transactional: @org.springframework.transaction.annotation.Transactional(propagation=REQUIRED, rollbackForClassName={}, readOnly=false, transactionManager="", isolation=DEFAULT, timeoutString="", label={}, noRollbackFor={}, noRollbackForClassName={}, value="", timeout=-1, rollbackFor={})
+	at java.base/sun.reflect.annotation.AnnotationParser.parseAnnotations2(AnnotationParser.java:126) ~[na:na]
+	at java.base/sun.reflect.annotation.AnnotationParser.parseAnnotations(AnnotationParser.java:73) ~[na:na]
+	at java.base/java.lang.reflect.Executable.declaredAnnotations(Executable.java:625) ~[na:na]
+	at java.base/java.lang.reflect.Executable.declaredAnnotations(Executable.java:623) ~[na:na]
+	at java.base/java.lang.reflect.Executable.getAnnotation(Executable.java:591) ~[na:na]
+	at java.base/java.lang.reflect.Method.getAnnotation(Method.java:738) ~[na:na]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.lambda$checkLookupMethods$0(AutowiredAnnotationBeanPostProcessor.java:451) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.util.ReflectionUtils.doWithLocalMethods(ReflectionUtils.java:323) ~[spring-core-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.checkLookupMethods(AutowiredAnnotationBeanPostProcessor.java:450) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.determineCandidateConstructors(AutowiredAnnotationBeanPostProcessor.java:342) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineConstructorsFromBeanPostProcessors(AbstractAutowireCapableBeanFactory.java:1291) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1186) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:560) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:520) ~[spring-beans-6.0.10.jar:6.0.10]
+	... 82 common frames omitted
+2026-11-18 16:17:32.235 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 672 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
+2026-11-18 16:17:32.236 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
+2026-11-18 16:17:32.236 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
+2026-11-18 16:17:33.148 ERROR [restartedMain] o.s.b.w.e.tomcat.TomcatStarter - Error starting Tomcat context. Exception: org.springframework.beans.factory.UnsatisfiedDependencyException. Message: Error creating bean with name 'authTokenFilter' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/security/jwt/AuthTokenFilter.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'userDetailsServiceImpl' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/security/service/UserDetailsServiceImpl.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'userService' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/service/UserService.class]: Unexpected exception during bean creation
+2026-11-18 16:17:33.152 WARN  [restartedMain] o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Unable to start web server
+2026-11-18 16:17:33.172 ERROR [restartedMain] o.s.boot.SpringApplication - Application run failed
+org.springframework.context.ApplicationContextException: Unable to start web server
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:164) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:602) ~[spring-context-6.0.10.jar:6.0.10]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:734) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:436) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:312) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1306) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1295) ~[spring-boot-3.1.1.jar:3.1.1]
+	at com.sohbet.Application.main(Application.java:10) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50) ~[spring-boot-devtools-3.1.1.jar:3.1.1]
+Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:142) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.<init>(TomcatWebServer.java:104) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getTomcatWebServer(TomcatServletWebServerFactory.java:489) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getWebServer(TomcatServletWebServerFactory.java:211) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.createWebServer(ServletWebServerApplicationContext.java:183) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:161) ~[spring-boot-3.1.1.jar:3.1.1]
+	... 13 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'authTokenFilter' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/security/jwt/AuthTokenFilter.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'userDetailsServiceImpl' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/security/service/UserDetailsServiceImpl.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'userService' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/service/UserService.class]: Unexpected exception during bean creation
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:800) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:245) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1352) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1189) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:560) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:520) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:205) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.getOrderedBeansOfType(ServletContextInitializerBeans.java:210) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:173) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:168) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAdaptableBeans(ServletContextInitializerBeans.java:153) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.<init>(ServletContextInitializerBeans.java:86) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.getServletContextInitializerBeans(ServletWebServerApplicationContext.java:261) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.selfInitialize(ServletWebServerApplicationContext.java:235) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.springframework.boot.web.embedded.tomcat.TomcatStarter.onStartup(TomcatStarter.java:52) ~[spring-boot-3.1.1.jar:3.1.1]
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4882) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:183) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1328) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1318) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264) ~[na:na]
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145) ~[na:na]
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:846) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:183) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1328) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1318) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264) ~[na:na]
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145) ~[na:na]
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:241) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:183) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.StandardService.startInternal(StandardService.java:428) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:183) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:919) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:183) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.apache.catalina.startup.Tomcat.start(Tomcat.java:485) ~[tomcat-embed-core-10.1.10.jar:10.1.10]
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:123) ~[spring-boot-3.1.1.jar:3.1.1]
+	... 18 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'userDetailsServiceImpl' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/security/service/UserDetailsServiceImpl.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'userService' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/service/UserService.class]: Unexpected exception during bean creation
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:800) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:245) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1352) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1189) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:560) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:520) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1417) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1337) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:888) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-6.0.10.jar:6.0.10]
+	... 59 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'userService' defined in file [/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes/com/sohbet/service/UserService.class]: Unexpected exception during bean creation
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:533) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1417) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1337) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:888) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-6.0.10.jar:6.0.10]
+	... 73 common frames omitted
+Caused by: java.lang.annotation.AnnotationFormatError: Duplicate annotation for class: interface org.springframework.transaction.annotation.Transactional: @org.springframework.transaction.annotation.Transactional(propagation=REQUIRED, rollbackForClassName={}, readOnly=false, transactionManager="", isolation=DEFAULT, timeoutString="", label={}, noRollbackFor={}, noRollbackForClassName={}, value="", timeout=-1, rollbackFor={})
+	at java.base/sun.reflect.annotation.AnnotationParser.parseAnnotations2(AnnotationParser.java:126) ~[na:na]
+	at java.base/sun.reflect.annotation.AnnotationParser.parseAnnotations(AnnotationParser.java:73) ~[na:na]
+	at java.base/java.lang.reflect.Executable.declaredAnnotations(Executable.java:625) ~[na:na]
+	at java.base/java.lang.reflect.Executable.declaredAnnotations(Executable.java:623) ~[na:na]
+	at java.base/java.lang.reflect.Executable.getAnnotation(Executable.java:591) ~[na:na]
+	at java.base/java.lang.reflect.Method.getAnnotation(Method.java:738) ~[na:na]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.lambda$checkLookupMethods$0(AutowiredAnnotationBeanPostProcessor.java:451) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.util.ReflectionUtils.doWithLocalMethods(ReflectionUtils.java:323) ~[spring-core-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.checkLookupMethods(AutowiredAnnotationBeanPostProcessor.java:450) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.determineCandidateConstructors(AutowiredAnnotationBeanPostProcessor.java:342) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineConstructorsFromBeanPostProcessors(AbstractAutowireCapableBeanFactory.java:1291) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1186) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:560) ~[spring-beans-6.0.10.jar:6.0.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:520) ~[spring-beans-6.0.10.jar:6.0.10]
+	... 82 common frames omitted
+2026-11-18 16:17:54.910 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 672 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
+2026-11-18 16:17:54.910 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
+2026-11-18 16:17:54.910 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
+2026-11-18 16:17:56.182 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
+2026-11-18 16:17:56.448 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-18 16:17:57.042 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@1c2c02fc, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@596e650f, org.springframework.security.web.context.SecurityContextHolderFilter@3f121a2c, org.springframework.security.web.header.HeaderWriterFilter@4156b528, org.springframework.web.filter.CorsFilter@1f65f1ed, org.springframework.security.web.authentication.logout.LogoutFilter@3fdf5b05, com.sohbet.security.jwt.AuthTokenFilter@5d28cde9, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@3cb188e3, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@48ba85a8, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@1f3fc9f3, org.springframework.security.web.session.SessionManagementFilter@7b1557, org.springframework.security.web.access.ExceptionTranslationFilter@4408f518, org.springframework.security.web.access.intercept.AuthorizationFilter@13127913]
+2026-11-18 16:17:57.225 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
+2026-11-18 16:17:57.225 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@7d056e3]]
+2026-11-18 16:17:57.226 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
+2026-11-18 16:17:57.236 INFO  [restartedMain] com.sohbet.Application - Started Application in 2.349 seconds (process running for 1041.931)
+2026-11-18 16:18:54.331 INFO  [Thread-11] org.springframework.web.SimpLogging - Stopping...
+2026-11-18 16:18:54.332 INFO  [Thread-11] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@7d056e3]]
+2026-11-18 16:18:54.332 INFO  [Thread-11] org.springframework.web.SimpLogging - Stopped.
+2026-11-18 16:18:54.340 WARN  [Thread-11] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-3 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
  java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
  java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
  java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
@@ -81,24 +307,71 @@
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
  java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-14 14:59:22.469 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 8527 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
-2026-11-14 14:59:22.469 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
-2026-11-14 14:59:22.469 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
-2026-11-14 14:59:24.240 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
-2026-11-14 14:59:24.417 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-14 14:59:25.131 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@1f7970d7, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@4c1a80cb, org.springframework.security.web.context.SecurityContextHolderFilter@7cf3f6ba, org.springframework.security.web.header.HeaderWriterFilter@ca4e1a0, org.springframework.web.filter.CorsFilter@571c0fa, org.springframework.security.web.authentication.logout.LogoutFilter@3dadc3b0, com.sohbet.security.jwt.AuthTokenFilter@27788b30, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@79dd9b2f, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@525fcc55, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@6acc85bc, org.springframework.security.web.session.SessionManagementFilter@4f10556, org.springframework.security.web.access.ExceptionTranslationFilter@b61c952, org.springframework.security.web.access.intercept.AuthorizationFilter@4ad7fef]
-2026-11-14 14:59:25.432 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
-2026-11-14 14:59:25.433 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@d631929]]
-2026-11-14 14:59:25.433 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
-2026-11-14 14:59:25.454 INFO  [restartedMain] com.sohbet.Application - Started Application in 3.101 seconds (process running for 1850.596)
-2026-11-14 15:00:12.070 INFO  [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-14 15:00:12.073 INFO  [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
-2026-11-14 15:00:25.193 INFO  [MessageBroker-1] o.s.w.s.c.WebSocketMessageBrokerStats - WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 1, active threads = 1, queued tasks = 0, completed tasks = 0]
-2026-11-14 15:01:58.100 ERROR [http-nio-8081-exec-2] c.s.e.FurkanChatExceptionHandler - Error occurred: You cannot create a chat with yourself.
-2026-11-14 15:01:58.123 WARN  [http-nio-8081-exec-2] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: You cannot create a chat with yourself.]
-2026-11-14 15:02:19.168 ERROR [http-nio-8081-exec-3] c.s.e.FurkanChatExceptionHandler - Error occurred: You cannot create a chat with yourself.
-2026-11-14 15:02:19.170 WARN  [http-nio-8081-exec-3] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: You cannot create a chat with yourself.]
-2026-11-14 15:02:50.532 ERROR [http-nio-8081-exec-9] c.s.e.FurkanChatExceptionHandler - Error occurred: Dear %s, you don't have permission to change this data.
-2026-11-14 15:02:50.534 WARN  [http-nio-8081-exec-9] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.sohbet.exception.BadRequestException: Dear %s, you don't have permission to change this data.]
-2026-11-14 15:02:58.107 ERROR [http-nio-8081-exec-2] c.s.e.FurkanChatExceptionHandler - Error occurred: Dear %s, you don't have permission to change this data.
-2026-11-14 15:02:58.110 WARN  [http-nio-8081-exec-2] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.sohbet.exception.BadRequestException: Dear %s, you don't have permission to change this data.]
+2026-11-18 16:18:54.574 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 672 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
+2026-11-18 16:18:54.575 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
+2026-11-18 16:18:54.583 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
+2026-11-18 16:18:55.949 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
+2026-11-18 16:18:56.170 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-18 16:18:56.750 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@41d497a7, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@58fb6e39, org.springframework.security.web.context.SecurityContextHolderFilter@51ec6f08, org.springframework.security.web.header.HeaderWriterFilter@11a90142, org.springframework.web.filter.CorsFilter@4d889f84, org.springframework.security.web.authentication.logout.LogoutFilter@53495fe3, com.sohbet.security.jwt.AuthTokenFilter@311f2244, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@4fc6de2a, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@16bc7581, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@685c433, org.springframework.security.web.session.SessionManagementFilter@37f80b84, org.springframework.security.web.access.ExceptionTranslationFilter@7acc8f10, org.springframework.security.web.access.intercept.AuthorizationFilter@5f629482]
+2026-11-18 16:18:57.028 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
+2026-11-18 16:18:57.029 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@57a5646]]
+2026-11-18 16:18:57.029 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
+2026-11-18 16:18:57.055 INFO  [restartedMain] com.sohbet.Application - Started Application in 2.528 seconds (process running for 1101.749)
+2026-11-18 16:19:56.776 INFO  [MessageBroker-1] o.s.w.s.c.WebSocketMessageBrokerStats - WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 1, active threads = 1, queued tasks = 0, completed tasks = 0]
+2026-11-18 16:28:25.649 INFO  [Thread-21] org.springframework.web.SimpLogging - Stopping...
+2026-11-18 16:28:25.660 INFO  [Thread-21] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@57a5646]]
+2026-11-18 16:28:25.660 INFO  [Thread-21] org.springframework.web.SimpLogging - Stopped.
+2026-11-18 16:28:25.677 WARN  [Thread-21] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-4 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-18 16:28:26.299 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 672 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
+2026-11-18 16:28:26.299 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
+2026-11-18 16:28:26.299 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
+2026-11-18 16:28:28.805 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
+2026-11-18 16:28:29.164 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-18 16:28:29.798 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@2f907d5a, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@3b46675e, org.springframework.security.web.context.SecurityContextHolderFilter@51278393, org.springframework.security.web.header.HeaderWriterFilter@5251986, org.springframework.web.filter.CorsFilter@2dd880a4, org.springframework.security.web.authentication.logout.LogoutFilter@6c6f05ab, com.sohbet.security.jwt.AuthTokenFilter@7d73bf85, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@6c7debdf, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@41b926ff, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@11410c8, org.springframework.security.web.session.SessionManagementFilter@27dcf397, org.springframework.security.web.access.ExceptionTranslationFilter@7e087dfd, org.springframework.security.web.access.intercept.AuthorizationFilter@67c97532]
+2026-11-18 16:28:30.053 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
+2026-11-18 16:28:30.053 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@72a9a6fc]]
+2026-11-18 16:28:30.053 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
+2026-11-18 16:28:30.064 INFO  [restartedMain] com.sohbet.Application - Started Application in 3.853 seconds (process running for 1674.752)
+2026-11-18 16:29:29.828 INFO  [MessageBroker-1] o.s.w.s.c.WebSocketMessageBrokerStats - WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 1, active threads = 1, queued tasks = 0, completed tasks = 0]
+2026-11-18 16:42:13.751 INFO  [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-18 16:42:13.871 INFO  [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 109 ms
+2026-11-18 16:42:54.367 ERROR [http-nio-8081-exec-2] c.s.e.FurkanChatExceptionHandler - Error occurred: Type definition error: [simple type, class org.hibernate.proxy.pojo.bytebuddy.ByteBuddyInterceptor]
+2026-11-18 16:42:54.392 WARN  [http-nio-8081-exec-2] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.http.converter.HttpMessageConversionException: Type definition error: [simple type, class org.hibernate.proxy.pojo.bytebuddy.ByteBuddyInterceptor]]
+2026-11-18 17:13:02.689 WARN  [HikariPool-5 housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-5 - Thread starvation or clock leap detected (housekeeper delta=27m4s376ms).
+2026-11-18 17:13:30.948 WARN  [HikariPool-5 housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-5 - Retrograde clock change detected (housekeeper delta=28s260ms), soft-evicting connections from pool.
+2026-11-18 17:14:00.749 ERROR [http-nio-8081-exec-9] c.s.e.FurkanChatExceptionHandler - Error occurred: Type definition error: [simple type, class org.hibernate.proxy.pojo.bytebuddy.ByteBuddyInterceptor]
+2026-11-18 17:14:00.751 WARN  [http-nio-8081-exec-9] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.http.converter.HttpMessageConversionException: Type definition error: [simple type, class org.hibernate.proxy.pojo.bytebuddy.ByteBuddyInterceptor]]
+2026-11-18 17:19:23.063 ERROR [http-nio-8081-exec-7] c.s.e.FurkanChatExceptionHandler - Error occurred: Type definition error: [simple type, class org.hibernate.proxy.pojo.bytebuddy.ByteBuddyInterceptor]
+2026-11-18 17:19:23.068 WARN  [http-nio-8081-exec-7] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.http.converter.HttpMessageConversionException: Type definition error: [simple type, class org.hibernate.proxy.pojo.bytebuddy.ByteBuddyInterceptor]]
+2026-11-18 17:24:10.206 INFO  [RMI TCP Connection(65)-127.0.0.1] org.springframework.web.SimpLogging - Stopping...
+2026-11-18 17:24:10.207 INFO  [RMI TCP Connection(65)-127.0.0.1] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@72a9a6fc]]
+2026-11-18 17:24:10.208 INFO  [RMI TCP Connection(65)-127.0.0.1] org.springframework.web.SimpLogging - Stopped.
+2026-11-18 17:24:10.241 WARN  [RMI TCP Connection(65)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-5 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-18 17:24:10.242 WARN  [RMI TCP Connection(65)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [MessageBroker-3] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
