@@ -47,4 +47,14 @@ public interface UserRepository extends JpaRepository<User, Long> {
     	    WHERE LOWER(u.firstName) LIKE LOWER(CONCAT('%', :firstName, '%'))
     	""")
     	List<User> searchUsersByUserName(@Param("firstName") String firstName);
+    
+    
+    
+    @Query("""
+    	    SELECT DISTINCT u
+    	    FROM User u
+    	    LEFT JOIN FETCH u.friends
+    	    WHERE u.id = :userId
+    	""")
+    	Optional<User> findUserWithFriends(@Param("userId") Long userId);
 }

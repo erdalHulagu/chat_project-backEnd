@@ -22,10 +22,13 @@ import com.sohbet.domain.User;
 )
 public interface ChatMapper {
 
-    // Chat entity -> ChatDTO
     @Mapping(target = "createdBy", source = "createdBy.id")
     @Mapping(target = "admins", ignore = true)
-    @Mapping(target = "users", ignore = true)
+    @Mapping(
+        target = "users",
+        source = "users",
+        qualifiedByName = "mapUsersToUserDTOs"
+    )
     @Mapping(target = "messages", source = "messages")
     @Mapping(
         target = "chatImage",
@@ -35,17 +38,12 @@ public interface ChatMapper {
     @Mapping(target = "chatProfileImage", source = "chatProfileImage.id")
     ChatDTO chatToChatDTO(Chat chat);
 
-    // ChatDTO -> Chat entity
     @Mapping(
         target = "createdBy",
         source = "createdBy",
         qualifiedByName = "mapCreatedByIdToUser"
     )
-    @Mapping(
-        target = "admins",
-        source = "admins",
-        qualifiedByName = "mapUserDTOsToUsers"
-    )
+    @Mapping(target = "admins", ignore = true)
     @Mapping(
         target = "users",
         source = "users",
@@ -62,7 +60,56 @@ public interface ChatMapper {
 
     List<ChatDTO> chatListToChatDTOList(List<Chat> chats);
 
-    // Kullanıcı ID -> User referansı
+    @Named("mapUsersToUserDTOs")
+    default Set<UserDTO> mapUsersToUserDTOs(Set<User> users) {
+
+        if (users == null) {
+            return new HashSet<>();
+        }
+
+        return users.stream()
+            .filter(user -> user != null)
+            .map(user -> {
+
+                UserDTO dto = new UserDTO();
+
+                dto.setId(user.getId());
+                dto.setFirstName(user.getFirstName());
+                dto.setLastName(user.getLastName());
+                dto.setEmail(user.getEmail());
+                dto.setPhone(user.getPhone());
+
+                Image profileImage = user.getProfileImage();
+
+                if (profileImage != null) {
+                    dto.setProfileImage(profileImage.getId());
+                } else {
+                    dto.setProfileImage(null);
+                }
+
+                return dto;
+
+            })
+            .collect(Collectors.toSet());
+    }
+
+    @Named("mapUserDTOsToUsers")
+    default Set<User> mapUserDTOsToUsers(Set<UserDTO> userDTOs) {
+
+        if (userDTOs == null) {
+            return new HashSet<>();
+        }
+
+        return userDTOs.stream()
+            .filter(dto -> dto != null && dto.getId() != null)
+            .map(dto -> {
+                User user = new User();
+                user.setId(dto.getId());
+                return user;
+            })
+            .collect(Collectors.toSet());
+    }
+
     @Named("mapCreatedByIdToUser")
     default User mapCreatedByIdToUser(Long userId) {
 
@@ -72,29 +119,9 @@ public interface ChatMapper {
 
         User user = new User();
         user.setId(userId);
-
         return user;
     }
 
-    // UserDTO set -> User set
-    @Named("mapUserDTOsToUsers")
-    default Set<User> mapUserDTOsToUsers(Set<UserDTO> userDTOs) {
-
-        if (userDTOs == null) {
-            return new HashSet<>();
-        }
-
-        return userDTOs.stream()
-                .filter(dto -> dto != null && dto.getId() != null)
-                .map(dto -> {
-                    User user = new User();
-                    user.setId(dto.getId());
-                    return user;
-                })
-                .collect(Collectors.toSet());
-    }
-
-    // Image set -> ID set
     @Named("mapImagesToIds")
     default Set<String> mapImagesToIds(Set<Image> images) {
 
@@ -103,12 +130,11 @@ public interface ChatMapper {
         }
 
         return images.stream()
-                .filter(image -> image != null && image.getId() != null)
-                .map(Image::getId)
-                .collect(Collectors.toSet());
+            .filter(image -> image != null && image.getId() != null)
+            .map(Image::getId)
+            .collect(Collectors.toSet());
     }
 
-    // ID set -> Image set
     @Named("mapIdsToImages")
     default Set<Image> mapIdsToImages(Set<String> imageIds) {
 
@@ -117,12 +143,12 @@ public interface ChatMapper {
         }
 
         return imageIds.stream()
-                .filter(id -> id != null && !id.isBlank())
-                .map(id -> {
-                    Image image = new Image();
-                    image.setId(id);
-                    return image;
-                })
-                .collect(Collectors.toSet());
+            .filter(id -> id != null && !id.isBlank())
+            .map(id -> {
+                Image image = new Image();
+                image.setId(id);
+                return image;
+            })
+            .collect(Collectors.toSet());
     }
 }

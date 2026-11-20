@@ -81,8 +81,13 @@ public class UserService {
 	// ---------------- USER PROFILE ----------------
 
 	public UserDTO findUserProfile() {
+	    User currentUser = getCurrentUser();
 
-		return userMapper.userToUserDto(getCurrentUser());
+	    User userWithFriends = userRepository
+	            .findUserWithFriends(currentUser.getId())
+	            .orElseThrow(() -> new RuntimeException("Kullanıcı bulunamadı"));
+
+	    return userMapper.userToUserDto(userWithFriends);
 	}
 
 	// ---------------- PAGINATED USERS ----------------
@@ -115,72 +120,68 @@ public class UserService {
 
 	// ---------------- UPDATE USER ----------------
 
-	
-@Transactional
-public UserDTO updateUser(UpdateUserRequest request) {
+	@Transactional
+	public UserDTO updateUser(UpdateUserRequest request) {
 
-    if (request == null) {
-        throw new BadRequestException(ErrorMessage.User_CANNAT_BE_NULL);
-    }
+		if (request == null) {
+			throw new BadRequestException(ErrorMessage.User_CANNAT_BE_NULL);
+		}
 
-    User user = getCurrentUser();
+		User user = getCurrentUser();
 
-    String newEmail = request.getEmail();
+		String newEmail = request.getEmail();
 
-    if (newEmail == null || newEmail.isBlank()) {
-        throw new BadRequestException(ErrorMessage.EMAIL_CANNAT_BE_NULL);
-    }
+		if (newEmail == null || newEmail.isBlank()) {
+			throw new BadRequestException(ErrorMessage.EMAIL_CANNAT_BE_NULL);
+		}
 
-    newEmail = newEmail.trim();
+		newEmail = newEmail.trim();
 
-    boolean emailChanged = !newEmail.equalsIgnoreCase(user.getEmail());
+		boolean emailChanged = !newEmail.equalsIgnoreCase(user.getEmail());
 
-    if (emailChanged && userRepository.existsByEmail(newEmail)) {
-        throw new ConflictException(
-            String.format(ErrorMessage.EMAIL_ALREADY_EXIST_MESSAGE, newEmail)
-        );
-    }
+		if (emailChanged && userRepository.existsByEmail(newEmail)) {
+			throw new ConflictException(String.format(ErrorMessage.EMAIL_ALREADY_EXIST_MESSAGE, newEmail));
+		}
 
-    user.setFirstName(request.getFirstName());
-    user.setLastName(request.getLastName());
-    user.setAddress(request.getAddress());
-    user.setPhone(request.getPhone());
-    user.setPostCode(request.getPostCode());
+		user.setFirstName(request.getFirstName());
+		user.setLastName(request.getLastName());
+		user.setAddress(request.getAddress());
+		user.setPhone(request.getPhone());
+		user.setPostCode(request.getPostCode());
 
-    if (emailChanged) {
-        user.setEmail(newEmail);
-    }
+		if (emailChanged) {
+			user.setEmail(newEmail);
+		}
 
-    // Profil fotoğrafı gönderilmişse güncelle
-    String imageId = request.getImageId();
+		// Profil fotoğrafı gönderilmişse güncelle
+		String imageId = request.getImageId();
 
-    if (imageId != null && !imageId.isBlank()) {
+		if (imageId != null && !imageId.isBlank()) {
 
-        Image image = imageService.getImageById(imageId);
+			Image image = imageService.getImageById(imageId);
 
-        List<User> imageOwners = userRepository.findUserByImageId(image.getId());
+			List<User> imageOwners = userRepository.findUserByImageId(image.getId());
 
-        for (User owner : imageOwners) {
-            if (!user.getId().equals(owner.getId())) {
-                throw new ConflictException(ErrorMessage.IMAGE_USED_MESSAGE);
-            }
-        }
+			for (User owner : imageOwners) {
+				if (!user.getId().equals(owner.getId())) {
+					throw new ConflictException(ErrorMessage.IMAGE_USED_MESSAGE);
+				}
+			}
 
-        if (user.getMyImages() == null) {
-            user.setMyImages(new HashSet<>());
-        }
+			if (user.getMyImages() == null) {
+				user.setMyImages(new HashSet<>());
+			}
 
-        user.setProfileImage(image);
-        user.getMyImages().add(image);
-    }
+			user.setProfileImage(image);
+			user.getMyImages().add(image);
+		}
 
-    user.setUpdateAt(LocalDateTime.now());
+		user.setUpdateAt(LocalDateTime.now());
 
-    User savedUser = userRepository.save(user);
+		User savedUser = userRepository.save(user);
 
-    return userMapper.userToUserDto(savedUser);
-}
-
+		return userMapper.userToUserDto(savedUser);
+	}
 
 	// ---------------- UPDATE PROFILE IMAGE ----------------
 
@@ -334,6 +335,10 @@ public UserDTO updateUser(UpdateUserRequest request) {
 
 		User authenticatedUser = getCurrentUser();
 
+		if (authenticatedUser == null || authenticatedUser.getId() == null) {
+			throw new BadRequestException("Oturum açmış kullanıcı bulunamadı.");
+		}
+
 		if (currentUser == null || currentUser.getId() == null
 				|| !authenticatedUser.getId().equals(currentUser.getId())) {
 			throw new BadRequestException("Bu işlem yalnızca oturum açmış kullanıcı için yapılabilir.");
@@ -349,10 +354,6 @@ public UserDTO updateUser(UpdateUserRequest request) {
 			authenticatedUser.setFriends(new ArrayList<>());
 		}
 
-		if (friend.getFriends() == null) {
-			friend.setFriends(new ArrayList<>());
-		}
-
 		boolean alreadyFriend = authenticatedUser.getFriends().stream()
 				.anyMatch(existing -> existing.getId().equals(friend.getId()));
 
@@ -360,9 +361,22 @@ public UserDTO updateUser(UpdateUserRequest request) {
 			throw new ConflictException(ErrorMessage.THIS_USER_ALREADY_EXIST);
 		}
 
+		// Oturum açmış kullanıcının arkadaş listesine ekle
 		authenticatedUser.getFriends().add(friend);
-		friend.getFriends().add(authenticatedUser);
 
+		// Karşılıklı arkadaşlık isteniyorsa diğer kullanıcıya da ekle
+		if (friend.getFriends() == null) {
+			friend.setFriends(new ArrayList<>());
+		}
+
+		boolean reverseAlreadyExists = friend.getFriends().stream()
+				.anyMatch(existing -> existing.getId().equals(authenticatedUser.getId()));
+
+		if (!reverseAlreadyExists) {
+			friend.getFriends().add(authenticatedUser);
+		}
+
+		// İki kullanıcıyı da kaydet
 		userRepository.save(authenticatedUser);
 		userRepository.save(friend);
 	}
