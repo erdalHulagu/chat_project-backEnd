@@ -8,15 +8,14 @@ import com.sohbet.domain.Image;
 
 @Mapper(componentModel = "spring")
 public interface ImageMapper {
-	
 
-    // filePath -> url dönüşümü için özel eşleme
     @Mapping(source = "filePath", target = "url")
+    @Mapping(source = "length", target = "size")
     ImageDTO imageToImageDTO(Image image);
 
-    // Özel bir yöntem, varsayılan bir değer atamak için kullanılabilir
     default String mapFilePathToUrl(String filePath) {
-        return filePath != null ? filePath : "No file path available";
+        return filePath != null
+                ? filePath
+                : "No file path available";
     }
-
 }

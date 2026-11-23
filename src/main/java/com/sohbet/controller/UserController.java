@@ -192,6 +192,18 @@ public class UserController {
 
 		return ResponseEntity.ok(response);
 	}
+	@Transactional(readOnly = true)
+	@GetMapping("/myFriend/{friendId}")
+	@PreAuthorize("isAuthenticated()")
+	public UserDTO getMyFriend(@PathVariable Long friendId) {
+	    return userService.getMyFriend(friendId);
+	}
+	
+	@GetMapping("/myFriendImages/{friendId}")
+	@PreAuthorize("isAuthenticated()")
+	public Set<String> getMyFriendImages(@PathVariable Long friendId) {
+	    return userService.getMyFriendImages(friendId);
+	}
 
 	// Oturum açmış kullanıcının görselleri
 	@Transactional(readOnly = true)

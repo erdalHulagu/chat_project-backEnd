@@ -3,8 +3,10 @@ package com.sohbet.service;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -14,6 +16,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.sohbet.DTO.ImageDTO;
 import com.sohbet.DTO.UserDTO;
 import com.sohbet.domain.Image;
 import com.sohbet.domain.Role;
@@ -463,4 +466,65 @@ public class UserService {
 		// Görselin veritabanından silinmesi ImageService ve
 		// entity ilişkileri kontrol edildikten sonra yapılmalıdır.
 	}
+
+	@Transactional(readOnly = true)
+	public UserDTO getMyFriend(Long friendId) {
+
+	    UserDTO friend = getUser(friendId);
+	    User currentUser = getCurrentUser();
+
+	    if (currentUser == null || friend == null ||
+	            currentUser.getFriends() == null) {
+	        throw new BadRequestException(
+	                ErrorMessage.USER_NOT_FOUND_MESSAGE
+	        );
+	    }
+
+	    boolean isFriend = currentUser.getFriends()
+	            .stream()
+	            .anyMatch(fr -> Objects.equals(fr.getId(), friend.getId()));
+
+	    if (!isFriend) {
+	        throw new BadRequestException(ErrorMessage.USER_NOT_FRIEND);
+	    }
+
+	    return friend;
+	}
+
+
+	@Transactional(readOnly = true)
+	public Set<String> getMyFriendImages(Long friendId) {
+
+	    UserDTO friend = getUser(friendId);
+	    User currentUser = getCurrentUser();
+
+	    if (currentUser == null || friend == null) {
+	        throw new BadRequestException(
+	            ErrorMessage.USER_NOT_FOUND_MESSAGE
+	        );
+	    }
+
+	    if (currentUser.getFriends() == null) {
+	        return Collections.emptySet();
+	    }
+
+	    boolean isFriend = currentUser.getFriends()
+	        .stream()
+	        .anyMatch(user ->
+	            Objects.equals(user.getId(), friend.getId())
+	        );
+
+	    if (!isFriend) {
+	        throw new BadRequestException(
+	            ErrorMessage.USER_NOT_FRIEND
+	        );
+	    }
+
+	    // UserDTO içindeki myImages zaten Set<String>
+	    // Yani fotoğraf ID'leri doğrudan burada mevcut.
+	    return friend.getMyImages() != null
+	        ? friend.getMyImages()
+	        : Collections.emptySet();
+	}
+
 }

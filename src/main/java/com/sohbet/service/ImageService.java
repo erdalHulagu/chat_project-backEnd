@@ -108,26 +108,37 @@ public class ImageService {
     }
   //*****************************************
 	
-  	public List<ImageDTO> getAllImages() {
-  		
-  		List<Image > images =  imageRepository.findAll();
-  		
-  		 List<ImageDTO> imageDTOs =images.stream().map(imFile->{
-  			//URI oluşturmamız gerekiyor
-  			     String imageUri =  ServletUriComponentsBuilder
-  			    		 .fromCurrentContextPath()
-  			    		 .path("/files/download/")
-  			    		 .path(imFile.getId()).toUriString();// end-point sonuna image id eklendi   --> localhost:8080/files/download/3
-  			     
-  			     return new ImageDTO(imFile.getName(), imageUri,imFile.getType(),imFile.getLength());
-  		}).collect(Collectors.toList());
-  		 
-  		 return imageDTOs;
+    public List<ImageDTO> getAllImages() {
+
+        List<Image> images = imageRepository.findAll();
+
+        return images.stream().map(imFile -> {
+
+            String imageUri = ServletUriComponentsBuilder
+                    .fromCurrentContextPath()
+                    .path("/files/download/")
+                    .path(imFile.getId())
+                    .toUriString();
+
+            return new ImageDTO(
+                    imFile.getId(),
+                    imFile.getName(),
+                    imageUri,
+                    imFile.getType(),
+                    imFile.getLength()
+            );
+
+        }).collect(Collectors.toList());
+    }
   	}
+  	
+  	
+  		
+  	
 
 
 	
 
 
 
-}
+

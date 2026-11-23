@@ -36,20 +36,9 @@ public interface UserMapper {
     User userDTOToUser(UserDTO userDTO);
 
     Set<UserDTO> mapUserListToUserDTOList(Set<User> userList);
-
-    @Named("mapFriends")
-    default Set<UserDTO> mapFriends(Set<User> friends) {
-        if (friends == null) {
-            return new HashSet<>();
-        }
-
-        return friends.stream()
-                .filter(friend -> friend != null)
-                .map(this::userToUserDto)
-                .collect(Collectors.toSet());
-    }
-
-    @Named("mapRolesToSetString")
+    
+    
+ @Named("mapRolesToSetString")
     default Set<String> mapRolesToSetString(Set<Role> roles) {
         if (roles == null) {
             return new HashSet<>();

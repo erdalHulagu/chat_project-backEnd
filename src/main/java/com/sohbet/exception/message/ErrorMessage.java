@@ -46,6 +46,7 @@ public class ErrorMessage {
 	public static final String THIS_USER_ALREADY_EXIST ="%s is already exist" ;
 	public static final String User_CANNAT_BE_NULL = "User cannot be null";
 	public static final String EMAIL_CANNAT_BE_NULL = "E-posta adresi boş olamaz.";
+	public static final String USER_NOT_FRIEND = "User is not in your friend list";
 	
 	
 	
