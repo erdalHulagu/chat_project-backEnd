@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Sort.Direction;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -65,20 +66,29 @@ public class UserController {
 	public ResponseEntity<UserDTO> findUserProfile() {
 		return ResponseEntity.ok(userService.findUserProfile());
 	}
-
 	// Sayfalı kullanıcı listesi
 	@Transactional(readOnly = true)
 	@GetMapping
 	@PreAuthorize("isAuthenticated()")
-	public ResponseEntity<Page<UserDTO>> getAllUser(@RequestParam(defaultValue = "0") int page,
-			@RequestParam(defaultValue = "20") int size, @RequestParam(defaultValue = "ASC") Direction direction) {
+	public ResponseEntity<Page<UserDTO>> getAllUser(
+	        @RequestParam(defaultValue = "0") int page,
+	        @RequestParam(defaultValue = "20") int size,
+	        @RequestParam(defaultValue = "ASC") Direction direction) {
 
-		if (page < 0 || size < 1 || size > 100) {
-			throw new IllegalArgumentException("Page 0 veya daha büyük, size ise 1-100 arasında olmalıdır.");
-		}
+	    if (page < 0 || size < 1 || size > 100) {
+	        throw new IllegalArgumentException(
+	                "Page 0 veya daha büyük, size ise 1-100 arasında olmalıdır."
+	        );
+	    }
 
-		Pageable pageable = PageRequest.of(page, size, direction);
-		return ResponseEntity.ok(userService.getAllByPage(pageable));
+	    // Kullanıcıları ID alanına göre sıralar.
+	    Pageable pageable = PageRequest.of(
+	            page,
+	            size,
+	            Sort.by(direction, "id")
+	    );
+
+	    return ResponseEntity.ok(userService.getAllByPage(pageable));
 	}
 
 	// Yönetici kullanıcı listesi
