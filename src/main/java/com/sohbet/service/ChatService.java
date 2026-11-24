@@ -150,50 +150,66 @@ public class ChatService {
 
 	// ---------------- createGroup chat------------------
 
+	@Transactional
 	public ChatDTO createGroup(GroupChatRequest groupChatRequest, User user) {
 
-		// got profile imaga
-		Image groupProfileImage = imageService.getImageById(groupChatRequest.getChatImage());
-
-		if (groupProfileImage == null) {
-			return null;
-
+		if (groupChatRequest == null || user == null) {
+			throw new BadRequestException("Group information is required.");
 		}
 
-		// Yeni bir Chat nesnesi oluştur
 		Chat chat = new Chat();
 		chat.setIsGroup(true);
-		chat.setChatProfileImage(groupProfileImage); // set groupProfileImage
-
-		// Chat adı ve kullanıcıları ayarla
-
-		chat.setChatName(groupChatRequest.getChatName());
 		chat.setCreatedBy(user);
-		chat.getAdmins().add(user);
+
+		// Grubu oluşturan kişi otomatik olarak üye ve admin olur.
 		chat.getUsers().add(user);
+		chat.getAdmins().add(user);
 
-		// Kullanıcıların adlarını ve ID'lerini tek bir döngüde işleyelim
+		// Grup adı
+		String chatName = groupChatRequest.getChatName();
 
+		// Seçilen arkadaşları ekle
 		List<String> groupUsers = new ArrayList<>();
 
-		for (Long userId : groupChatRequest.getUserIds()) {
-			User usr = userService.getUserById(userId);
+		if (groupChatRequest.getUserIds() != null) {
+			for (Long userId : groupChatRequest.getUserIds()) {
 
-			chat.getUsers().add(usr);
-			groupUsers.add(usr.getFirstName());
+				if (userId == null || userId.equals(user.getId())) {
+					continue;
+				}
 
+				User selectedUser = userService.getUserById(userId);
+
+				// Set olduğu için aynı kullanıcı tekrar eklenmez.
+				chat.getUsers().add(selectedUser);
+				groupUsers.add(selectedUser.getFirstName());
+			}
 		}
 
-		// Eğer chatName boş ise, kullanıcı adlarıyla dinamik bir isim oluştur
-		if (chat.getChatName() == null || chat.getChatName().isEmpty()) {
-			String joinedFirstNames = String.join("-", groupUsers);
-			chat.setChatName(user.getFirstName() + "-(" + joinedFirstNames + ") groupChat");
+		// İsim girilmemişse otomatik isim oluştur.
+		if (chatName == null || chatName.trim().isEmpty()) {
+			if (groupUsers.isEmpty()) {
+				chatName = user.getFirstName() + "'in grubu";
+			} else {
+				chatName = user.getFirstName() + "-(" + String.join("-", groupUsers) + ") groupChat";
+			}
 		}
 
-		// Chat nesnesini kaydet
+		chat.setChatName(chatName.trim());
+
+		// Grup fotoğrafı isteğe bağlı.
+		String imageId = groupChatRequest.getChatImage();
+
+		if (imageId != null && !imageId.trim().isEmpty()) {
+			Image groupProfileImage = imageService.getImageById(imageId);
+
+			if (groupProfileImage != null) {
+				chat.setChatProfileImage(groupProfileImage);
+			}
+		}
+
 		Chat savedChat = chatRepository.save(chat);
 
-		// DTO'ya dönüştür ve geri döndür
 		return chatMapper.chatToChatDTO(savedChat);
 	}
 
@@ -248,81 +264,143 @@ public class ChatService {
 		return chatMapper.chatToChatDTO(savedChat);
 	}
 
+	@Transactional
 	public ChatDTO removeAdminFromGroup(Long chatId, Long userId, User user) {
-		Chat chat = findChatById(chatId);
 
-		User adminToRemove = userService.getUserById(userId);
+	    Chat chat = findChatById(chatId);
+	    User adminToRemove = userService.getUserById(userId);
 
-		boolean isAdmin = chat.getAdmins().stream().anyMatch(usr -> usr.getId().equals(user.getId()));
-		boolean isAdminToRemove = chat.getAdmins().stream().anyMatch(usr -> usr.getId().equals(adminToRemove.getId()));
-		boolean isUserTrue = chat.getUsers().stream().anyMatch(usr -> usr.getId().equals(adminToRemove.getId()));
-		if (!isAdmin) {
-			throw new BadRequestException(String.format(ErrorMessage.NO_PERMISSION_MESSAGE, user.getFirstName()));
+	    boolean isAdmin = chat.getAdmins().stream()
+	            .anyMatch(admin -> admin.getId().equals(user.getId()));
 
-		} else if (!isAdminToRemove) {
-			throw new BadRequestException(String.format(ErrorMessage.THIS_USER_IS_NOT_ADMIN, user.getFirstName()));
+	    boolean targetIsAdmin = chat.getAdmins().stream()
+	            .anyMatch(admin -> admin.getId().equals(adminToRemove.getId()));
 
-		} else if (!isUserTrue) { // Check if userAddAdmin is in users
-			chat.getUsers().add(adminToRemove);
+	    if (!isAdmin) {
+	        throw new BadRequestException(
+	                String.format(ErrorMessage.NO_PERMISSION_MESSAGE, user.getFirstName())
+	        );
+	    }
 
-		}
-		chat.getAdmins().remove(adminToRemove);
-		Chat savedChat = chatRepository.save(chat);
-		return chatMapper.chatToChatDTO(savedChat);
+	    if (!targetIsAdmin) {
+	        throw new BadRequestException(
+	                String.format(ErrorMessage.THIS_USER_IS_NOT_ADMIN, adminToRemove.getFirstName())
+	        );
+	    }
 
+	    if (chat.getAdmins().size() == 1) {
+	        throw new BadRequestException("The last admin cannot be removed.");
+	    }
+
+	    chat.getAdmins().remove(adminToRemove);
+
+	    Chat savedChat = chatRepository.save(chat);
+
+	    return chatMapper.chatToChatDTO(savedChat);
 	}
 
 	// -----------------rename group---------
-	public ChatDTO renameGroup(Long id, String goupName, User user) {
+	@Transactional
+	public ChatDTO renameGroup(Long id, String groupName, User user) {
 
-		Chat chat = findChatById(id);
+	    Chat chat = findChatById(id);
 
-		boolean isUserTrue = chat.getUsers().stream().anyMatch(usr -> usr.getId().equals(user.getId()));
-		if (isUserTrue) {
-			chat.setChatName(goupName);
-			Chat cht = chatRepository.save(chat);
-			ChatDTO chatDto1 = chatMapper.chatToChatDTO(cht);
-			return chatDto1;
-		}
-		throw new BadRequestException(ErrorMessage.NO_PERMISSION_MESSAGE);
+	    boolean isAdmin = chat.getAdmins().stream()
+	            .anyMatch(admin -> admin.getId().equals(user.getId()));
+
+	    if (!isAdmin) {
+	        throw new BadRequestException(ErrorMessage.NO_PERMISSION_MESSAGE);
+	    }
+
+	    if (groupName == null || groupName.trim().isEmpty()) {
+	        throw new BadRequestException("Group name cannot be empty.");
+	    }
+
+	    chat.setChatName(groupName.trim());
+
+	    Chat updatedChat = chatRepository.save(chat);
+
+	    return chatMapper.chatToChatDTO(updatedChat);
 	}
 
 	// ----------------------remove group chat------------- BURAYA KADAR KONTROL
 	// EDILDI
+	@Transactional
 	public ChatDTO removeUserFromGroup(Long userId, Long chatId, User user) {
 
-		Chat chat = findChatById(chatId);
+	    Chat chat = findChatById(chatId);
+	    User userToRemove = userService.getUserById(userId);
 
-		User userToRemove = userService.getUserById(userId);
+	    boolean isAdmin = chat.getAdmins().stream()
+	            .anyMatch(admin -> admin.getId().equals(user.getId()));
 
-		// Admin veya aynı kullanıcı değilse çıkarabilir
+	    boolean isSelfRemoval = user.getId().equals(userToRemove.getId());
 
-		boolean isAdmin = chat.getAdmins().stream().anyMatch(usr -> usr.getId().equals(user.getId()));
+	    if (!isSelfRemoval && !isAdmin) {
+	        throw new BadRequestException(
+	                String.format(ErrorMessage.NO_PERMISSION_MESSAGE, user.getFirstName())
+	        );
+	    }
 
-		if (!isAdmin || user.getId().equals(userToRemove.getId())) {
-			// Eğer admin değilse ve aynı kullanıcı ise hata fırlatılır
-			throw new BadRequestException(ErrorMessage.NO_PERMISSION_MESSAGE);
+	    if (!isSelfRemoval &&
+	            chat.getCreatedBy() != null &&
+	            chat.getCreatedBy().getId().equals(userToRemove.getId())) {
+	        throw new BadRequestException("Group creator cannot be removed.");
+	    }
 
-		}
-		chat.getUsers().remove(userToRemove);
-		Chat updatedChat = chatRepository.save(chat);
-		return chatMapper.chatToChatDTO(updatedChat);
+	    // Son admin gruptan ayrılamaz.
+	    if (isSelfRemoval && chat.getAdmins().contains(userToRemove)
+	            && chat.getAdmins().size() == 1) {
+	        throw new BadRequestException("The last admin cannot leave the group.");
+	    }
 
+	    chat.getUsers().remove(userToRemove);
+	    chat.getAdmins().remove(userToRemove);
+
+	    Chat updatedChat = chatRepository.save(chat);
+
+	    return chatMapper.chatToChatDTO(updatedChat);
 	}
 
 	// ----------- deleteChat-----------------
+	@Transactional
 	public void deleteChat(Long chatId, Long userId) {
 
-		Chat chat = findChatById(chatId);
-		chatRepository.deleteById(chat.getId());
+	    Chat chat = findChatById(chatId);
+	    User user = userService.getUserById(userId);
 
+	    boolean isMember = chat.getUsers().stream()
+	            .anyMatch(member -> member.getId().equals(user.getId()));
+
+	    if (!isMember) {
+	        throw new BadRequestException(ErrorMessage.NO_PERMISSION_MESSAGE);
+	    }
+
+	    if (Boolean.TRUE.equals(chat.getIsGroup())) {
+
+	        boolean isAdmin = chat.getAdmins().stream()
+	                .anyMatch(admin -> admin.getId().equals(user.getId()));
+
+	        boolean isCreator = chat.getCreatedBy() != null &&
+	                chat.getCreatedBy().getId().equals(user.getId());
+
+	        if (!isAdmin && !isCreator) {
+	            throw new BadRequestException(ErrorMessage.NO_PERMISSION_MESSAGE);
+	        }
+	    }
+
+	    chatRepository.delete(chat);
 	}
 
 	// ----------- get user by chat id-----------------
 	public Set<UserDTO> getChatUsersByChatId(Long chatId) {
-		Chat chat = chatRepository.findById(chatId).orElseThrow(
-				() -> new ResourceNotFoundException(String.format(ErrorMessage.CHAT_NOT_FOUND_MESSAGE, chatId)));
-		return chat.getAdmins().stream().map(userMapper::userToUserDto).collect(Collectors.toSet());
+
+	    Chat chat = findChatById(chatId);
+
+	    return chat.getUsers()
+	            .stream()
+	            .map(userMapper::userToUserDto)
+	            .collect(Collectors.toSet());
 	}
 
 	// ---------- CLASS METHODS BELOWE------------------------

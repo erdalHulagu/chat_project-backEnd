@@ -1,7 +1,7 @@
-2026-11-23 00:04:32.260 INFO  [RMI TCP Connection(31)-127.0.0.1] org.springframework.web.SimpLogging - Stopping...
-2026-11-23 00:04:32.293 INFO  [RMI TCP Connection(31)-127.0.0.1] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@23945d0a]]
-2026-11-23 00:04:32.294 INFO  [RMI TCP Connection(31)-127.0.0.1] org.springframework.web.SimpLogging - Stopped.
-2026-11-23 00:04:32.366 WARN  [RMI TCP Connection(31)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-1 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+2026-11-24 00:16:50.317 INFO  [Thread-5] org.springframework.web.SimpLogging - Stopping...
+2026-11-24 00:16:50.369 INFO  [Thread-5] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@37145f1f]]
+2026-11-24 00:16:50.370 INFO  [Thread-5] org.springframework.web.SimpLogging - Stopped.
+2026-11-24 00:16:50.489 WARN  [Thread-5] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-1 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
  java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
  java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
  java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
@@ -11,7 +11,7 @@
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
  java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 00:04:32.367 WARN  [RMI TCP Connection(31)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [MessageBroker-3] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+2026-11-24 00:16:50.505 WARN  [Thread-5] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [MessageBroker-3] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
  java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
  java.base@17.0.10/java.util.concurrent.locks.LockSupport.park(LockSupport.java:341)
  java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:506)
@@ -24,126 +24,20 @@
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
  java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 00:04:32.368 WARN  [RMI TCP Connection(31)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
- java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
- java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
- java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
- java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
- java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 00:04:32.369 WARN  [RMI TCP Connection(31)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-2] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
- java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
- java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
- java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
- java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
- java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 00:04:32.370 WARN  [RMI TCP Connection(31)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-3] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
- java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
- java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
- java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
- java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
- java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 00:04:32.372 WARN  [RMI TCP Connection(31)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientOutboundChannel-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
- java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
- java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
- java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
- java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
- java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 00:04:32.373 WARN  [RMI TCP Connection(31)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-4] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
- java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
- java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
- java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
- java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
- java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 00:04:32.374 WARN  [RMI TCP Connection(31)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-5] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
- java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
- java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
- java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
- java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
- java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 00:04:32.375 WARN  [RMI TCP Connection(31)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-6] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
- java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
- java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
- java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
- java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
- java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 00:04:32.378 WARN  [RMI TCP Connection(31)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-7] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
- java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
- java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
- java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
- java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
- java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 00:04:32.381 WARN  [RMI TCP Connection(31)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-8] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
- java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
- java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
- java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
- java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
- java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 00:04:32.382 WARN  [RMI TCP Connection(31)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientOutboundChannel-2] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
- java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
- java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
- java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
- java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
- java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 00:04:32.386 WARN  [RMI TCP Connection(31)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientOutboundChannel-3] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
- java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
- java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
- java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
- java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
- java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 00:04:43.706 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 35393 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
-2026-11-23 00:04:43.708 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
-2026-11-23 00:04:43.710 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
-2026-11-23 00:04:49.615 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
-2026-11-23 00:04:49.969 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-23 00:04:50.878 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4ff86081, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@76c572c1, org.springframework.security.web.context.SecurityContextHolderFilter@12ae5624, org.springframework.security.web.header.HeaderWriterFilter@13afd670, org.springframework.web.filter.CorsFilter@17b34351, org.springframework.security.web.authentication.logout.LogoutFilter@36d30af8, com.sohbet.security.jwt.AuthTokenFilter@1455e850, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@33088496, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@167f977f, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@67fe3597, org.springframework.security.web.session.SessionManagementFilter@1a2088b5, org.springframework.security.web.access.ExceptionTranslationFilter@5b8c2ee6, org.springframework.security.web.access.intercept.AuthorizationFilter@71f91fa0]
-2026-11-23 00:04:51.361 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
-2026-11-23 00:04:51.362 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@1014bef7]]
-2026-11-23 00:04:51.363 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
-2026-11-23 00:04:51.387 INFO  [restartedMain] com.sohbet.Application - Started Application in 8.265 seconds (process running for 9.523)
-2026-11-23 00:04:52.037 INFO  [RMI TCP Connection(3)-127.0.0.1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-23 00:04:52.040 INFO  [RMI TCP Connection(3)-127.0.0.1] o.s.web.servlet.DispatcherServlet - Completed initialization in 3 ms
-2026-11-23 00:05:50.924 INFO  [MessageBroker-1] o.s.w.s.c.WebSocketMessageBrokerStats - WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 1, active threads = 1, queued tasks = 0, completed tasks = 0]
-2026-11-23 00:07:41.630 ERROR [http-nio-8081-exec-10] c.s.e.FurkanChatExceptionHandler - Error occurred: At least one property must be given
-2026-11-23 00:07:41.794 WARN  [http-nio-8081-exec-10] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: At least one property must be given]
-2026-11-23 00:07:42.130 ERROR [http-nio-8081-exec-9] c.s.e.FurkanChatExceptionHandler - Error occurred: At least one property must be given
-2026-11-23 00:07:42.133 WARN  [http-nio-8081-exec-9] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: At least one property must be given]
-2026-11-23 00:14:22.761 INFO  [RMI TCP Connection(14)-127.0.0.1] org.springframework.web.SimpLogging - Stopping...
-2026-11-23 00:14:22.762 INFO  [RMI TCP Connection(14)-127.0.0.1] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@1014bef7]]
-2026-11-23 00:14:22.763 INFO  [RMI TCP Connection(14)-127.0.0.1] org.springframework.web.SimpLogging - Stopped.
-2026-11-23 00:14:22.788 WARN  [RMI TCP Connection(14)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-1 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+2026-11-24 00:16:51.689 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 833 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
+2026-11-24 00:16:51.691 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
+2026-11-24 00:16:51.692 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
+2026-11-24 00:16:56.149 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
+2026-11-24 00:16:56.488 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-24 00:16:57.273 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@2f41f9c4, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@3f0a1037, org.springframework.security.web.context.SecurityContextHolderFilter@60944933, org.springframework.security.web.header.HeaderWriterFilter@4594fb41, org.springframework.web.filter.CorsFilter@74a5bac0, org.springframework.security.web.authentication.logout.LogoutFilter@262572c, com.sohbet.security.jwt.AuthTokenFilter@3f482ae9, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@2cc61a5d, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@4e6aa277, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@37e51e92, org.springframework.security.web.session.SessionManagementFilter@711310a, org.springframework.security.web.access.ExceptionTranslationFilter@5153b9ad, org.springframework.security.web.access.intercept.AuthorizationFilter@588d16f]
+2026-11-24 00:16:57.723 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
+2026-11-24 00:16:57.723 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@f7c088b]]
+2026-11-24 00:16:57.724 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
+2026-11-24 00:16:57.756 INFO  [restartedMain] com.sohbet.Application - Started Application in 6.184 seconds (process running for 3085.022)
+2026-11-24 00:16:59.075 INFO  [Thread-10] org.springframework.web.SimpLogging - Stopping...
+2026-11-24 00:16:59.076 INFO  [Thread-10] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@f7c088b]]
+2026-11-24 00:16:59.077 INFO  [Thread-10] org.springframework.web.SimpLogging - Stopped.
+2026-11-24 00:16:59.117 WARN  [Thread-10] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-2 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
  java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
  java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
  java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
@@ -153,7 +47,31 @@
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
  java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 00:14:22.789 WARN  [RMI TCP Connection(14)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [MessageBroker-3] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+2026-11-24 00:16:59.119 WARN  [Thread-10] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-2 connection adder] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:16:59.360 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 833 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
+2026-11-24 00:16:59.361 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
+2026-11-24 00:16:59.362 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
+2026-11-24 00:17:00.890 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
+2026-11-24 00:17:01.236 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-24 00:17:01.774 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@15581b01, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@66fe5e9a, org.springframework.security.web.context.SecurityContextHolderFilter@ab2111d, org.springframework.security.web.header.HeaderWriterFilter@47edd80e, org.springframework.web.filter.CorsFilter@7f31c59f, org.springframework.security.web.authentication.logout.LogoutFilter@77c082a2, com.sohbet.security.jwt.AuthTokenFilter@750527ed, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@54cdd5b4, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@7d494a8b, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@102005f, org.springframework.security.web.session.SessionManagementFilter@47bae068, org.springframework.security.web.access.ExceptionTranslationFilter@7345bc9b, org.springframework.security.web.access.intercept.AuthorizationFilter@7a308fa1]
+2026-11-24 00:17:02.069 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
+2026-11-24 00:17:02.070 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@3f1400dc]]
+2026-11-24 00:17:02.070 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
+2026-11-24 00:17:02.088 INFO  [restartedMain] com.sohbet.Application - Started Application in 2.771 seconds (process running for 3089.354)
+2026-11-24 00:17:05.309 INFO  [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-24 00:17:05.311 INFO  [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-11-24 00:17:32.008 INFO  [Thread-14] org.springframework.web.SimpLogging - Stopping...
+2026-11-24 00:17:32.009 INFO  [Thread-14] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@3f1400dc]]
+2026-11-24 00:17:32.009 INFO  [Thread-14] org.springframework.web.SimpLogging - Stopped.
+2026-11-24 00:17:32.015 WARN  [Thread-14] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-3 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
  java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
  java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
  java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
@@ -163,53 +81,7 @@
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
  java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 11:07:13.399 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 971 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
-2026-11-23 11:07:13.402 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
-2026-11-23 11:07:13.407 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
-2026-11-23 11:07:24.658 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
-2026-11-23 11:07:25.087 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-23 11:07:26.328 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@220c2434, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@58b9ac46, org.springframework.security.web.context.SecurityContextHolderFilter@3e1c8d13, org.springframework.security.web.header.HeaderWriterFilter@69696f8e, org.springframework.web.filter.CorsFilter@5f4779d4, org.springframework.security.web.authentication.logout.LogoutFilter@4b25bf81, com.sohbet.security.jwt.AuthTokenFilter@347b379e, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@3153d7d0, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@13d66c18, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@41fd7a9f, org.springframework.security.web.session.SessionManagementFilter@2762bcce, org.springframework.security.web.access.ExceptionTranslationFilter@784d7af6, org.springframework.security.web.access.intercept.AuthorizationFilter@7cd0d3e0]
-2026-11-23 11:07:26.945 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
-2026-11-23 11:07:26.946 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@14588b7a]]
-2026-11-23 11:07:26.947 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
-2026-11-23 11:07:26.970 INFO  [restartedMain] com.sohbet.Application - Started Application in 14.542 seconds (process running for 16.003)
-2026-11-23 11:07:27.653 INFO  [RMI TCP Connection(3)-127.0.0.1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-23 11:07:27.656 INFO  [RMI TCP Connection(3)-127.0.0.1] o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
-2026-11-23 11:08:26.385 INFO  [MessageBroker-1] o.s.w.s.c.WebSocketMessageBrokerStats - WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 1, active threads = 1, queued tasks = 0, completed tasks = 0]
-2026-11-23 11:15:08.888 ERROR [http-nio-8081-exec-8] c.s.e.FurkanChatExceptionHandler - Error occurred: At least one property must be given
-2026-11-23 11:15:08.915 WARN  [http-nio-8081-exec-8] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: At least one property must be given]
-2026-11-23 11:15:08.957 ERROR [http-nio-8081-exec-1] c.s.e.FurkanChatExceptionHandler - Error occurred: At least one property must be given
-2026-11-23 11:15:08.961 WARN  [http-nio-8081-exec-1] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: At least one property must be given]
-2026-11-23 11:15:11.191 ERROR [http-nio-8081-exec-3] c.s.e.FurkanChatExceptionHandler - Error occurred: At least one property must be given
-2026-11-23 11:15:11.192 WARN  [http-nio-8081-exec-3] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: At least one property must be given]
-2026-11-23 11:18:36.446 ERROR [http-nio-8081-exec-3] c.s.e.FurkanChatExceptionHandler - Error occurred: At least one property must be given
-2026-11-23 11:18:36.459 WARN  [http-nio-8081-exec-3] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: At least one property must be given]
-2026-11-23 11:19:20.251 ERROR [http-nio-8081-exec-9] c.s.e.FurkanChatExceptionHandler - Error occurred: At least one property must be given
-2026-11-23 11:19:20.316 WARN  [http-nio-8081-exec-9] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: At least one property must be given]
-2026-11-23 11:22:24.069 ERROR [http-nio-8081-exec-7] c.s.e.FurkanChatExceptionHandler - Error occurred: At least one property must be given
-2026-11-23 11:22:24.091 WARN  [http-nio-8081-exec-7] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: At least one property must be given]
-2026-11-23 11:22:31.470 ERROR [http-nio-8081-exec-8] c.s.e.FurkanChatExceptionHandler - Error occurred: At least one property must be given
-2026-11-23 11:22:31.474 WARN  [http-nio-8081-exec-8] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: At least one property must be given]
-2026-11-23 11:24:28.978 ERROR [http-nio-8081-exec-1] c.s.e.FurkanChatExceptionHandler - Error occurred: At least one property must be given
-2026-11-23 11:24:28.981 WARN  [http-nio-8081-exec-1] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: At least one property must be given]
-2026-11-23 11:24:29.007 ERROR [http-nio-8081-exec-4] c.s.e.FurkanChatExceptionHandler - Error occurred: At least one property must be given
-2026-11-23 11:24:29.010 WARN  [http-nio-8081-exec-4] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: At least one property must be given]
-2026-11-23 11:28:38.073 ERROR [http-nio-8081-exec-3] c.s.e.FurkanChatExceptionHandler - Error occurred: At least one property must be given
-2026-11-23 11:28:38.097 WARN  [http-nio-8081-exec-3] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: At least one property must be given]
-2026-11-23 11:37:20.438 INFO  [Thread-5] org.springframework.web.SimpLogging - Stopping...
-2026-11-23 11:37:20.442 INFO  [Thread-5] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@14588b7a]]
-2026-11-23 11:37:20.443 INFO  [Thread-5] org.springframework.web.SimpLogging - Stopped.
-2026-11-23 11:37:20.496 WARN  [Thread-5] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-1 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
- java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
- java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
- java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
- java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
- java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
- java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 11:37:20.500 WARN  [Thread-5] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [MessageBroker-3] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+2026-11-24 00:17:32.016 WARN  [Thread-14] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [MessageBroker-2] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
  java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
  java.base@17.0.10/java.util.concurrent.locks.LockSupport.park(LockSupport.java:341)
  java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:506)
@@ -222,38 +94,7 @@
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
  java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 11:37:20.502 WARN  [Thread-5] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-1 connection closer] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
- java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
- java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
- java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
- java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
- java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 11:37:20.504 WARN  [Thread-5] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-1 connection adder] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
- java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
- java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
- java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
- java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
- java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
- java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 11:37:21.051 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 971 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
-2026-11-23 11:37:21.051 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
-2026-11-23 11:37:21.052 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
-2026-11-23 11:37:23.252 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
-2026-11-23 11:37:23.519 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-23 11:37:24.330 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@79275ed6, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7195aad6, org.springframework.security.web.context.SecurityContextHolderFilter@183dfa0, org.springframework.security.web.header.HeaderWriterFilter@51eef48f, org.springframework.web.filter.CorsFilter@5de11287, org.springframework.security.web.authentication.logout.LogoutFilter@23f579f5, com.sohbet.security.jwt.AuthTokenFilter@3fa8b8dd, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@387a710f, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@1e96a003, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@33d73879, org.springframework.security.web.session.SessionManagementFilter@504e495, org.springframework.security.web.access.ExceptionTranslationFilter@27776e1, org.springframework.security.web.access.intercept.AuthorizationFilter@6351a13b]
-2026-11-23 11:37:24.577 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
-2026-11-23 11:37:24.577 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@74372fbd]]
-2026-11-23 11:37:24.578 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
-2026-11-23 11:37:24.590 INFO  [restartedMain] com.sohbet.Application - Started Application in 3.626 seconds (process running for 1813.471)
-2026-11-23 11:37:25.974 INFO  [Thread-8] org.springframework.web.SimpLogging - Stopping...
-2026-11-23 11:37:25.974 INFO  [Thread-8] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@74372fbd]]
-2026-11-23 11:37:25.975 INFO  [Thread-8] org.springframework.web.SimpLogging - Stopped.
-2026-11-23 11:37:25.978 WARN  [Thread-8] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-2 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+2026-11-24 00:17:32.017 WARN  [Thread-14] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [MessageBroker-4] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
  java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
  java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
  java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
@@ -263,7 +104,7 @@
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
  java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 11:37:25.979 WARN  [Thread-8] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-2 connection adder] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+2026-11-24 00:17:32.020 WARN  [Thread-14] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
  java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
  java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
  java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
@@ -272,33 +113,299 @@
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
  java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
  java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
-2026-11-23 11:37:26.154 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 971 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
-2026-11-23 11:37:26.155 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
-2026-11-23 11:37:26.156 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
-2026-11-23 11:37:27.347 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
-2026-11-23 11:37:27.623 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-23 11:37:28.130 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@11d41b89, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@263ca648, org.springframework.security.web.context.SecurityContextHolderFilter@4ec8b580, org.springframework.security.web.header.HeaderWriterFilter@2b932a90, org.springframework.web.filter.CorsFilter@7db57ab, org.springframework.security.web.authentication.logout.LogoutFilter@4a1fa80b, com.sohbet.security.jwt.AuthTokenFilter@426f8511, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@747d6c6b, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@46880fde, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@20d64d65, org.springframework.security.web.session.SessionManagementFilter@1eb32996, org.springframework.security.web.access.ExceptionTranslationFilter@3b3027fd, org.springframework.security.web.access.intercept.AuthorizationFilter@536e9885]
-2026-11-23 11:37:28.336 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
-2026-11-23 11:37:28.337 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@30f9a08d]]
-2026-11-23 11:37:28.337 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
-2026-11-23 11:37:28.351 INFO  [restartedMain] com.sohbet.Application - Started Application in 2.236 seconds (process running for 1817.232)
-2026-11-23 11:37:37.152 INFO  [http-nio-8081-exec-2] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-23 11:37:37.161 INFO  [http-nio-8081-exec-2] o.s.web.servlet.DispatcherServlet - Completed initialization in 8 ms
-2026-11-23 11:37:50.219 WARN  [http-nio-8081-exec-4] org.hibernate.orm.query - HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
-2026-11-23 11:37:51.150 WARN  [http-nio-8081-exec-5] org.hibernate.orm.query - HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
-2026-11-23 11:38:28.154 INFO  [MessageBroker-4] o.s.w.s.c.WebSocketMessageBrokerStats - WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 1 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(1)-CONNECTED(1)-DISCONNECT(1)], stompBrokerRelay[null], inboundChannel[pool size = 8, active threads = 0, queued tasks = 0, completed tasks = 12], outboundChannel[pool size = 3, active threads = 0, queued tasks = 0, completed tasks = 3], sockJsScheduler[pool size = 4, active threads = 1, queued tasks = 1, completed tasks = 9]
-2026-11-23 11:46:18.679 WARN  [http-nio-8081-exec-4] org.hibernate.orm.query - HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
-2026-11-23 11:46:20.581 WARN  [http-nio-8081-exec-10] org.hibernate.orm.query - HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
-2026-11-23 11:46:30.815 WARN  [http-nio-8081-exec-3] org.hibernate.orm.query - HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
-2026-11-23 11:46:36.533 WARN  [http-nio-8081-exec-7] org.hibernate.orm.query - HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
-2026-11-23 11:46:37.238 ERROR [http-nio-8081-exec-1] c.s.e.FurkanChatExceptionHandler - Error occurred: User is not in your friend list
-2026-11-23 11:46:37.238 ERROR [http-nio-8081-exec-9] c.s.e.FurkanChatExceptionHandler - Error occurred: User is not in your friend list
-2026-11-23 11:46:37.271 WARN  [http-nio-8081-exec-1] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.sohbet.exception.BadRequestException: User is not in your friend list]
-2026-11-23 11:46:37.304 WARN  [http-nio-8081-exec-9] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.sohbet.exception.BadRequestException: User is not in your friend list]
-2026-11-23 11:46:43.790 WARN  [http-nio-8081-exec-4] org.hibernate.orm.query - HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
-2026-11-23 11:46:44.247 ERROR [http-nio-8081-exec-10] c.s.e.FurkanChatExceptionHandler - Error occurred: User is not in your friend list
-2026-11-23 11:46:44.248 WARN  [http-nio-8081-exec-10] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.sohbet.exception.BadRequestException: User is not in your friend list]
-2026-11-23 11:46:58.742 WARN  [http-nio-8081-exec-2] org.hibernate.orm.query - HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
-2026-11-23 11:46:59.858 WARN  [http-nio-8081-exec-3] org.hibernate.orm.query - HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
-2026-11-23 11:47:56.318 WARN  [http-nio-8081-exec-3] org.hibernate.orm.query - HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
-2026-11-23 11:48:01.860 WARN  [http-nio-8081-exec-2] org.hibernate.orm.query - HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
+2026-11-24 00:17:32.022 WARN  [Thread-14] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-2] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:17:32.027 WARN  [Thread-14] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-3] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:17:32.032 WARN  [Thread-14] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientOutboundChannel-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:17:32.033 WARN  [Thread-14] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-4] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:17:32.035 WARN  [Thread-14] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-5] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:17:32.038 WARN  [Thread-14] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-6] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:17:32.457 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 833 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
+2026-11-24 00:17:32.457 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
+2026-11-24 00:17:32.457 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
+2026-11-24 00:17:35.296 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
+2026-11-24 00:17:35.514 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-24 00:17:35.918 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@64464bc9, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@2a8b419c, org.springframework.security.web.context.SecurityContextHolderFilter@2d9b49e6, org.springframework.security.web.header.HeaderWriterFilter@34cc612a, org.springframework.web.filter.CorsFilter@3954f40c, org.springframework.security.web.authentication.logout.LogoutFilter@29d548, com.sohbet.security.jwt.AuthTokenFilter@34c7ee03, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@26fba8a, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@55fd5edc, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@3071e1ba, org.springframework.security.web.session.SessionManagementFilter@6568f7a2, org.springframework.security.web.access.ExceptionTranslationFilter@eb42de2, org.springframework.security.web.access.intercept.AuthorizationFilter@40592ea2]
+2026-11-24 00:17:36.103 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
+2026-11-24 00:17:36.103 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@5ba4ac9]]
+2026-11-24 00:17:36.104 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
+2026-11-24 00:17:36.117 INFO  [restartedMain] com.sohbet.Application - Started Application in 3.721 seconds (process running for 3123.382)
+2026-11-24 00:17:37.012 INFO  [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-24 00:17:37.015 INFO  [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 3 ms
+2026-11-24 00:18:32.414 INFO  [Thread-19] org.springframework.web.SimpLogging - Stopping...
+2026-11-24 00:18:32.421 INFO  [Thread-19] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@5ba4ac9]]
+2026-11-24 00:18:32.422 INFO  [Thread-19] org.springframework.web.SimpLogging - Stopped.
+2026-11-24 00:18:32.462 WARN  [Thread-19] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-4 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:32.464 WARN  [Thread-19] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [MessageBroker-2] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.park(LockSupport.java:341)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:506)
+ java.base@17.0.10/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3465)
+ java.base@17.0.10/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3436)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1623)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1177)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:32.466 WARN  [Thread-19] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [MessageBroker-4] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.park(LockSupport.java:341)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:506)
+ java.base@17.0.10/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3465)
+ java.base@17.0.10/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3436)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1623)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1177)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:32.469 WARN  [Thread-19] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:32.470 WARN  [Thread-19] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-2] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:32.472 WARN  [Thread-19] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-3] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:32.473 WARN  [Thread-19] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientOutboundChannel-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:32.474 WARN  [Thread-19] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-4] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:32.474 WARN  [Thread-19] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-5] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:32.476 WARN  [Thread-19] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-6] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:33.147 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 833 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
+2026-11-24 00:18:33.148 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
+2026-11-24 00:18:33.148 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
+2026-11-24 00:18:36.045 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
+2026-11-24 00:18:36.355 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-24 00:18:36.789 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@1fb1a911, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@4a0a5604, org.springframework.security.web.context.SecurityContextHolderFilter@32584b5c, org.springframework.security.web.header.HeaderWriterFilter@1b477c31, org.springframework.web.filter.CorsFilter@5f5d2a1a, org.springframework.security.web.authentication.logout.LogoutFilter@3dbd1a71, com.sohbet.security.jwt.AuthTokenFilter@55c0028c, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@2028e167, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@2ea7a7, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@b96a6f6, org.springframework.security.web.session.SessionManagementFilter@63a5c12c, org.springframework.security.web.access.ExceptionTranslationFilter@f13be3e, org.springframework.security.web.access.intercept.AuthorizationFilter@2f1f700f]
+2026-11-24 00:18:36.980 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
+2026-11-24 00:18:36.980 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@7329b18f]]
+2026-11-24 00:18:36.980 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
+2026-11-24 00:18:36.990 INFO  [restartedMain] com.sohbet.Application - Started Application in 3.918 seconds (process running for 3184.254)
+2026-11-24 00:18:37.406 INFO  [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-24 00:18:37.410 INFO  [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 3 ms
+2026-11-24 00:18:55.735 INFO  [Thread-24] org.springframework.web.SimpLogging - Stopping...
+2026-11-24 00:18:55.737 INFO  [Thread-24] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@7329b18f]]
+2026-11-24 00:18:55.737 INFO  [Thread-24] org.springframework.web.SimpLogging - Stopped.
+2026-11-24 00:18:55.744 WARN  [Thread-24] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-5 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:55.745 WARN  [Thread-24] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [MessageBroker-2] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.park(LockSupport.java:341)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:506)
+ java.base@17.0.10/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3465)
+ java.base@17.0.10/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3436)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1623)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1177)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:55.746 WARN  [Thread-24] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [MessageBroker-4] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.park(LockSupport.java:341)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:506)
+ java.base@17.0.10/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3465)
+ java.base@17.0.10/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3436)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1623)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1177)
+ java.base@17.0.10/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:55.747 WARN  [Thread-24] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:55.748 WARN  [Thread-24] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-2] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:55.752 WARN  [Thread-24] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-3] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:55.753 WARN  [Thread-24] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientOutboundChannel-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:55.754 WARN  [Thread-24] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-4] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:55.754 WARN  [Thread-24] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-5] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:55.762 WARN  [Thread-24] o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [clientInboundChannel-6] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.10/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.10/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.10/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.10/java.lang.Thread.run(Thread.java:840)
+2026-11-24 00:18:56.088 INFO  [restartedMain] com.sohbet.Application - Starting Application using Java 17.0.10 with PID 833 (/Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd/target/classes started by katiehulagu in /Users/katiehulagu/Desktop/all erdals projects/chat-project/chat_project-backEnd)
+2026-11-24 00:18:56.089 DEBUG [restartedMain] com.sohbet.Application - Running with Spring Boot v3.1.1, Spring v6.0.10
+2026-11-24 00:18:56.090 INFO  [restartedMain] com.sohbet.Application - No active profile set, falling back to 1 default profile: "default"
+2026-11-24 00:18:57.740 DEBUG [restartedMain] c.s.security.jwt.AuthTokenFilter - Filter 'authTokenFilter' configured for use
+2026-11-24 00:18:57.926 WARN  [restartedMain] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-24 00:18:58.328 INFO  [restartedMain] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@d81d2e9, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@43d5833, org.springframework.security.web.context.SecurityContextHolderFilter@33ebeb3d, org.springframework.security.web.header.HeaderWriterFilter@4dba62c0, org.springframework.web.filter.CorsFilter@5f1a5e0d, org.springframework.security.web.authentication.logout.LogoutFilter@15438ec4, com.sohbet.security.jwt.AuthTokenFilter@6035b853, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@6a362e5, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@1811bc93, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@174b36ed, org.springframework.security.web.session.SessionManagementFilter@4fca23a, org.springframework.security.web.access.ExceptionTranslationFilter@4bafda47, org.springframework.security.web.access.intercept.AuthorizationFilter@1d8ab279]
+2026-11-24 00:18:58.504 INFO  [restartedMain] org.springframework.web.SimpLogging - Starting...
+2026-11-24 00:18:58.504 INFO  [restartedMain] org.springframework.web.SimpLogging - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@4a8abfe9]]
+2026-11-24 00:18:58.504 INFO  [restartedMain] org.springframework.web.SimpLogging - Started.
+2026-11-24 00:18:58.514 INFO  [restartedMain] com.sohbet.Application - Started Application in 2.465 seconds (process running for 3205.778)
+2026-11-24 00:19:00.740 INFO  [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-24 00:19:00.744 INFO  [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 4 ms
+2026-11-24 00:19:58.345 INFO  [MessageBroker-4] o.s.w.s.c.WebSocketMessageBrokerStats - WebSocketSession[1 current WS(1)-HttpStream(0)-HttpPoll(0), 1 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(1)-CONNECTED(1)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 6, active threads = 0, queued tasks = 0, completed tasks = 6], outboundChannel[pool size = 1, active threads = 0, queued tasks = 0, completed tasks = 1], sockJsScheduler[pool size = 4, active threads = 1, queued tasks = 2, completed tasks = 14]
+2026-11-24 00:49:58.426 INFO  [MessageBroker-1] o.s.w.s.c.WebSocketMessageBrokerStats - WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 1 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(1)-CONNECTED(1)-DISCONNECT(1)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 12], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 3], sockJsScheduler[pool size = 4, active threads = 1, queued tasks = 1, completed tasks = 400]
