@@ -34,6 +34,8 @@ public interface ChatRepository extends JpaRepository<Chat, Long>{
     @Query("SELECT c FROM Chat c WHERE c.isGroup = true AND :user MEMBER OF c.users AND :currentUser MEMBER OF c.users")
     Chat findGroupChatByUserIds(@Param("user") User user,
     		                     @Param("currentUser") User currentUser);
+    
+    List<Chat> findByCommunity_Id(Long communityId);
 //    @Query("SELECT c FROM Chat c WHERE c.isGroup = false AND :user MEMBER OF c.users")
 //    Chat findSingleChatByUserIds(@Param("user") User user);
 

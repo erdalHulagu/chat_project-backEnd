@@ -169,4 +169,46 @@ public class ChatController {
 		return ResponseEntity.ok(chatResponse);
 
 	}
+	
+
+    // ------------ add group to community -------------------
+    @Transactional
+    @PostMapping("/{chatId}/community/{communityId}")
+    public ResponseEntity<ChatDTO> addGroupToCommunity(
+            @PathVariable Long chatId,
+            @PathVariable Long communityId) {
+
+        UserDTO userDTO = userService.findUserProfile();
+        User user = userMapper.userDTOToUser(userDTO);
+
+        ChatDTO chatDTO = chatService.addGroupToCommunity(chatId, communityId, user);
+
+        return ResponseEntity.ok(chatDTO);
+    }
+
+    // ------------ remove group from community -------------------
+    @Transactional
+    @DeleteMapping("/{chatId}/community")
+    public ResponseEntity<ChatDTO> removeGroupFromCommunity(
+            @PathVariable Long chatId) {
+
+        UserDTO userDTO = userService.findUserProfile();
+        User user = userMapper.userDTOToUser(userDTO);
+
+        ChatDTO chatDTO = chatService.removeGroupFromCommunity(chatId, user);
+
+        return ResponseEntity.ok(chatDTO);
+    }
+
+    // ------------ get community groups -------------------
+    @Transactional
+    @GetMapping("/community/{communityId}/groups")
+    public ResponseEntity<List<ChatDTO>> getCommunityGroups(
+            @PathVariable Long communityId) {
+
+        List<ChatDTO> groups = chatService.getCommunityGroups(communityId);
+
+        return ResponseEntity.ok(groups);
+    }
+
 }

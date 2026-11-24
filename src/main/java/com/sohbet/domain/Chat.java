@@ -60,6 +60,10 @@ public class Chat {
 
 	@OneToMany(orphanRemoval = true, mappedBy = "chat", fetch = FetchType.LAZY) // LAZY yükleme ve orphanRemoval korundu
 	private List<Message> messages = new ArrayList<>();
+	
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "community_id", nullable = true)
+	private Community community;
 
 	@OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 	@JoinColumn(name = "chat_profile_image_id", referencedColumnName = "id", nullable = true)

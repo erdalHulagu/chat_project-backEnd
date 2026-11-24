@@ -19,6 +19,7 @@ import com.sohbet.DTO.ChatDTO;
 import com.sohbet.DTO.UserDTO;
 import com.sohbet.DTOresponse.Response;
 import com.sohbet.domain.Chat;
+import com.sohbet.domain.Community;
 import com.sohbet.domain.Image;
 import com.sohbet.domain.User;
 import com.sohbet.enums.RoleType;
@@ -28,6 +29,7 @@ import com.sohbet.exception.message.ErrorMessage;
 import com.sohbet.mapper.ChatMapper;
 import com.sohbet.mapper.UserMapper;
 import com.sohbet.repository.ChatRepository;
+import com.sohbet.repository.CommunityRepository;
 import com.sohbet.repository.UserRepository;
 import com.sohbet.request.AdminUserUpdateRequest;
 import com.sohbet.request.GroupChatRequest;
@@ -55,6 +57,9 @@ public class ChatService {
 
 	@Autowired
 	private UserRepository userRepository;
+	
+	@Autowired
+	private CommunityRepository communityRepository;
 
 	public ChatDTO createSingleChat(Long userId) {
 
@@ -432,5 +437,124 @@ public class ChatService {
 		}
 		return images;
 	}
+
+    // ---------------- ADD GROUP TO COMMUNITY ----------------
+
+    @Transactional
+    public ChatDTO addGroupToCommunity(
+            Long chatId,
+            Long communityId,
+            User user
+    ) {
+
+        Chat chat = findChatById(chatId);
+
+        if (!Boolean.TRUE.equals(chat.getIsGroup())) {
+            throw new BadRequestException(
+                    "Only group chats can be added to a community."
+            );
+        }
+
+        boolean isGroupAdmin = chat.getAdmins().stream()
+                .anyMatch(admin -> admin.getId().equals(user.getId()));
+
+        boolean isGroupCreator = chat.getCreatedBy() != null
+                && chat.getCreatedBy().getId().equals(user.getId());
+
+        if (!isGroupAdmin && !isGroupCreator) {
+            throw new BadRequestException(
+                    "Only group admins or the group creator can add this group to a community."
+            );
+        }
+
+        Community community = communityRepository.findById(communityId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Community not found: " + communityId
+                        )
+                );
+
+        if (chat.getCommunity() != null) {
+
+            if (chat.getCommunity().getId().equals(communityId)) {
+                return chatMapper.chatToChatDTO(chat);
+            }
+
+            throw new BadRequestException(
+                    "This group already belongs to another community."
+            );
+        }
+
+        chat.setCommunity(community);
+
+        Chat savedChat = chatRepository.save(chat);
+
+        return chatMapper.chatToChatDTO(savedChat);
+    }
+
+
+    // ---------------- REMOVE GROUP FROM COMMUNITY ----------------
+
+    @Transactional
+    public ChatDTO removeGroupFromCommunity(
+            Long chatId,
+            User user
+    ) {
+
+        Chat chat = findChatById(chatId);
+
+        if (!Boolean.TRUE.equals(chat.getIsGroup())) {
+            throw new BadRequestException(
+                    "This chat is not a group."
+            );
+        }
+
+        Community community = chat.getCommunity();
+
+        if (community == null) {
+            throw new BadRequestException(
+                    "This group does not belong to a community."
+            );
+        }
+
+        boolean isCommunityCreator = community.getCreatedBy() != null
+                && community.getCreatedBy().getId().equals(user.getId());
+
+        boolean isGroupAdmin = chat.getAdmins().stream()
+                .anyMatch(admin -> admin.getId().equals(user.getId()));
+
+        boolean isGroupCreator = chat.getCreatedBy() != null
+                && chat.getCreatedBy().getId().equals(user.getId());
+
+        if (!isCommunityCreator && !isGroupAdmin && !isGroupCreator) {
+            throw new BadRequestException(
+                    "You do not have permission to remove this group from the community."
+            );
+        }
+
+        chat.setCommunity(null);
+
+        Chat savedChat = chatRepository.save(chat);
+
+        return chatMapper.chatToChatDTO(savedChat);
+    }
+
+
+    // ---------------- GET COMMUNITY GROUPS ----------------
+
+    public List<ChatDTO> getCommunityGroups(Long communityId) {
+
+        communityRepository.findById(communityId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Community not found: " + communityId
+                        )
+                );
+
+        List<Chat> groups = chatRepository.findByCommunity_Id(communityId);
+
+        return chatMapper.chatListToChatDTOList(groups);
+    }
+
 
 }
