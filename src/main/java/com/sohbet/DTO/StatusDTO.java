@@ -33,4 +33,15 @@ public class StatusDTO {
     private LocalDateTime createdAt;
 
     private LocalDateTime expiresAt;
+
+    // Yeniden paylaşım bilgileri
+    private Long originalStatusId;
+
+    private Long originalUserId;
+
+    private String originalFirstName;
+
+    private String originalLastName;
+
+    private String originalProfileImage;
 }

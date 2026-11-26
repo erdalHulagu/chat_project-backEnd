@@ -26,13 +26,25 @@ public class StatusController {
         this.statusService = statusService;
     }
 
-    // Status paylaş
+    // Yeni status paylaş
     @PostMapping
     public ResponseEntity<StatusDTO> createStatus(
             @RequestParam(required = false) String imageId,
             @RequestParam(required = false) String caption) {
 
         StatusDTO status = statusService.createStatus(imageId, caption);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(status);
+    }
+
+    // Status yeniden paylaş
+    @PostMapping("/{id}/reshare")
+    public ResponseEntity<StatusDTO> reshareStatus(
+            @PathVariable Long id) {
+
+        StatusDTO status = statusService.reshareStatus(id);
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)

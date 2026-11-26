@@ -47,6 +47,12 @@ public class Status {
     @Column(length = 1000)
     private String caption;
 
+    // Yeniden paylaşılan statusun orijinal kaydı
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "original_status_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private Status originalStatus;
+
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;

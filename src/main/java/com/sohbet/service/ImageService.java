@@ -27,40 +27,37 @@ import java.util.stream.Collectors;
 @Service
 public class ImageService {
 
-	   private  ImageRepository imageRepository;
+	private ImageRepository imageRepository;
 
-	  
-		public ImageService(ImageRepository imageRepository,  FileDataRepository fileDataRepository) {
+	public ImageService(ImageRepository imageRepository, FileDataRepository fileDataRepository) {
+		this.imageRepository = imageRepository;
+	}
 
-			this.imageRepository = imageRepository;
-			this.imageRepository=imageRepository;
+	private final String folder_path = "C:\\Users\\user\\Pictures\\Saved Pictures";
+
+	public String uploadImage(MultipartFile file) throws IOException {
+
+		if (file == null || file.isEmpty()) {
+			throw new IllegalArgumentException("Dosya boş olamaz.");
 		}
 
-		private final String folder_path="C:\\Users\\user\\Pictures\\Saved Pictures";
-		
-		public String uploadImage(MultipartFile file) throws IOException {
+		String fileName = StringUtils.cleanPath(Objects.requireNonNull(file.getOriginalFilename()));
 
+		String contentType = file.getContentType();
 
-			Image image = null;
-			// name kısımı
-			String fileName= StringUtils.cleanPath(Objects.requireNonNull(file.getOriginalFilename()));
-			
-			try {
-				ImageData imData= new ImageData(file.getBytes());
-				image = new Image(fileName, file.getContentType(), imData);
-				
-			} catch (IOException e) {
-				throw new RuntimeException(e.getMessage());
-			}
-			
-			imageRepository.save(image);
-			
-			return image.getId();
-
-			
+		if (contentType == null) {
+			throw new IllegalArgumentException("Dosya türü belirlenemedi.");
 		}
 
- 
+		ImageData imageData = new ImageData(file.getBytes());
+
+		Image image = new Image(fileName, contentType, imageData);
+
+		Image savedImage = imageRepository.save(image);
+
+		return savedImage.getId();
+	}
+
 //--------------------------------------------------------------------------------------------
 //   
 //    public byte[] getImage(String id) {
@@ -69,76 +66,54 @@ public class ImageService {
 //        return images;
 //    }
 //--------------------------------------------------------------------------------------------
-    public void removeById(String id) {
-    	Image image =  getImageById(id);
-		 imageRepository.delete(image);
+	public void removeById(String id) {
+		Image image = getImageById(id);
+		imageRepository.delete(image);
 	}
-  //--------------------------------------------------------------------------------------------
-    
-	public Image getImageById(String id) {
-		
-		    return imageRepository.findImageById(id).orElse(null);
-		
-	}
+	// --------------------------------------------------------------------------------------------
 
+	public Image getImageById(String id) {
+
+		return imageRepository.findImageById(id).orElse(null);
+
+	}
 
 //-----------------------------------------------------------------------------------------------
 
-    public String uploadImageToFileSystem(MultipartFile file) throws IOException {
-        String filePath=folder_path+file.getOriginalFilename();
+	public String uploadImageToFileSystem(MultipartFile file) throws IOException {
+		String filePath = folder_path + file.getOriginalFilename();
 
-        Image image=imageRepository.save(Image.builder()
-                .name(file.getOriginalFilename())
-                .type(file.getContentType())
-                .filePath(filePath).build());
+		Image image = imageRepository.save(Image.builder().name(file.getOriginalFilename()).type(file.getContentType())
+				.filePath(filePath).build());
 
-        file.transferTo(new File(filePath));
+		file.transferTo(new File(filePath));
 
-        if (image != null) {
-            return new Response(ResponseMessage.IMAGE_SAVED_RESPONSE_MESSAGE, true) + filePath;
-        }
-        return null;
-    }
+		if (image != null) {
+			return new Response(ResponseMessage.IMAGE_SAVED_RESPONSE_MESSAGE, true) + filePath;
+		}
+		return null;
+	}
+
 //------------------------------------------------------------------------------------------------
-    public byte[] downloadImageFromFileSystem(String id) throws IOException {
-        Optional<Image> fileData = imageRepository.findImageById(id);
-        String filePath=fileData.get().getFilePath();
-        byte[] images = Files.readAllBytes(new File(filePath).toPath());
-        return images;
-    }
-  //*****************************************
-	
-    public List<ImageDTO> getAllImages() {
+	public byte[] downloadImageFromFileSystem(String id) throws IOException {
+		Optional<Image> fileData = imageRepository.findImageById(id);
+		String filePath = fileData.get().getFilePath();
+		byte[] images = Files.readAllBytes(new File(filePath).toPath());
+		return images;
+	}
+	// *****************************************
 
-        List<Image> images = imageRepository.findAll();
+	public List<ImageDTO> getAllImages() {
 
-        return images.stream().map(imFile -> {
+		List<Image> images = imageRepository.findAll();
 
-            String imageUri = ServletUriComponentsBuilder
-                    .fromCurrentContextPath()
-                    .path("/files/download/")
-                    .path(imFile.getId())
-                    .toUriString();
+		return images.stream().map(imFile -> {
 
-            return new ImageDTO(
-                    imFile.getId(),
-                    imFile.getName(),
-                    imageUri,
-                    imFile.getType(),
-                    imFile.getLength()
-            );
+			String imageUri = ServletUriComponentsBuilder.fromCurrentContextPath().path("/files/download/")
+					.path(imFile.getId()).toUriString();
 
-        }).collect(Collectors.toList());
-    }
-  	}
-  	
-  	
-  		
-  	
+			return new ImageDTO(imFile.getId(), imFile.getName(), imageUri, imFile.getType(), imFile.getLength());
 
-
-	
-
-
-
-
+		}).collect(Collectors.toList());
+	}
+}
