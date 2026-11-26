@@ -199,6 +199,7 @@ public class ChatController {
 
         return ResponseEntity.ok(chatDTO);
     }
+    
 
     // ------------ get community groups -------------------
     @Transactional

@@ -6,6 +6,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.sohbet.domain.Community;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Getter;
@@ -36,4 +38,8 @@ public class ChatDTO {
     private Set<String> chatImage = new HashSet<>();
 
     private String chatProfileImage;
+    
+    private Long communityId;
+    
+    private String communityName;
 }

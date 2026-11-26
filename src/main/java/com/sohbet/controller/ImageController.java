@@ -4,10 +4,8 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
 import com.sohbet.DTO.ImageDTO;
 import com.sohbet.DTOresponse.ImageSavedResponse;
 import com.sohbet.DTOresponse.Response;
@@ -31,21 +29,42 @@ public class ImageController {
 	}
 
 	// *********** Upload ********************
+
 	@Transactional
 	@PostMapping("/upload")
-//	@PreAuthorize("hasRole('ADMIN')")
-	public ResponseEntity<ImageSavedResponse> uploadImage(@RequestParam("imageFile") MultipartFile file)
-			throws IOException {
+	public ResponseEntity<ImageSavedResponse> uploadImage(
+	        @RequestParam("imageFile") MultipartFile file) throws IOException {
 
-		String imageId = imageService.uploadImage(file);
+	    if (file == null || file.isEmpty()) {
+	        return ResponseEntity.badRequest().build();
+	    }
 
-		ImageSavedResponse response = new ImageSavedResponse(imageId, ResponseMessage.IMAGE_SAVED_RESPONSE_MESSAGE,
-				true);
+	    // Maximum 50 MB
+	    long maxSize = 50L * 1024 * 1024;
 
-		return ResponseEntity.ok(response);
+	    if (file.getSize() > maxSize) {
+	        return ResponseEntity.badRequest().build();
+	    }
 
+	    String contentType = file.getContentType();
+
+	    if (contentType == null ||
+	            !(contentType.startsWith("image/") ||
+	              contentType.equals("video/mp4") ||
+	              contentType.equals("video/webm"))) {
+	        return ResponseEntity.badRequest().build();
+	    }
+
+	    String imageId = imageService.uploadImage(file);
+
+	    ImageSavedResponse response = new ImageSavedResponse(
+	            imageId,
+	            ResponseMessage.IMAGE_SAVED_RESPONSE_MESSAGE,
+	            true
+	    );
+
+	    return ResponseEntity.ok(response);
 	}
-
 	// ********************* Download***************
 	@Transactional
 	@GetMapping("/download/{id}")
@@ -59,15 +78,28 @@ public class ImageController {
 	}
 
 	// ***********************Image Display*************************
+
 	@Transactional
 	@GetMapping("/display/{id}")
-	public ResponseEntity<byte[]> getImage(@PathVariable String id) throws IOException {
-		Image image = imageService.getImageById(id);
-		// header bilgisine MediaType bilgisini giriyorum
-		HttpHeaders header = new HttpHeaders();
-		header.setContentType(MediaType.IMAGE_PNG);
+	public ResponseEntity<byte[]> getImage(@PathVariable String id) {
 
-		return new ResponseEntity<>(image.getImageData().getData(), header, HttpStatus.OK);
+	    Image image = imageService.getImageById(id);
+
+	    if (image == null || image.getImageData() == null) {
+	        return ResponseEntity.notFound().build();
+	    }
+
+	    MediaType mediaType;
+
+	    try {
+	        mediaType = MediaType.parseMediaType(image.getType());
+	    } catch (Exception e) {
+	        mediaType = MediaType.APPLICATION_OCTET_STREAM;
+	    }
+
+	    return ResponseEntity.ok()
+	            .contentType(mediaType)
+	            .body(image.getImageData().getData());
 	}
 	
 

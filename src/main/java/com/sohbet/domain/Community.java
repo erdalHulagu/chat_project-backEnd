@@ -81,4 +81,17 @@ public class Community {
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
+
+	public List<Chat> getChats() {
+		return chats;
+	}
+
+	public void setChats(List<Chat> chats) {
+		this.chats = chats;
+	}
+
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
+    
 }
