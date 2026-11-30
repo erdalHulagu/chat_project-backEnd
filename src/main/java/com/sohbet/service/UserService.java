@@ -84,13 +84,12 @@ public class UserService {
 	// ---------------- USER PROFILE ----------------
 
 	public UserDTO findUserProfile() {
-	    User currentUser = getCurrentUser();
+		User currentUser = getCurrentUser();
 
-	    User userWithFriends = userRepository
-	            .findUserWithFriends(currentUser.getId())
-	            .orElseThrow(() -> new RuntimeException("Kullanıcı bulunamadı"));
+		User userWithFriends = userRepository.findUserWithFriends(currentUser.getId())
+				.orElseThrow(() -> new RuntimeException("Kullanıcı bulunamadı"));
 
-	    return userMapper.userToUserDto(userWithFriends);
+		return userMapper.userToUserDto(userWithFriends);
 	}
 
 	// ---------------- PAGINATED USERS ----------------
@@ -450,81 +449,76 @@ public class UserService {
 
 		User user = getCurrentUser();
 
-		if (user.getMyImages() == null
-				|| !user.getMyImages().removeIf(image -> image != null && imageId.equalsIgnoreCase(image.getId()))) {
+		if (user.getMyImages() == null) {
 			throw new BadRequestException(ErrorMessage.IMAGE_NOT_FOUND_MESSAGE);
 		}
 
-		Image profileImage = user.getProfileImage();
+		// Fotoğrafın mevcut kullanıcının galerisine ait olduğunu doğrula.
+		Image image = user.getMyImages().stream().filter(item -> item != null && imageId.equalsIgnoreCase(item.getId()))
+				.findFirst().orElseThrow(() -> new BadRequestException(ErrorMessage.IMAGE_NOT_FOUND_MESSAGE));
 
-		if (profileImage != null && imageId.equalsIgnoreCase(profileImage.getId())) {
+		// Galeriden kaldır.
+		user.getMyImages().remove(image);
+
+		// Aynı fotoğraf profil fotoğrafıysa profil bağlantısını da kaldır.
+		if (user.getProfileImage() != null && imageId.equalsIgnoreCase(user.getProfileImage().getId())) {
 			user.setProfileImage(null);
 		}
 
 		userRepository.save(user);
 
-		// Görselin veritabanından silinmesi ImageService ve
-		// entity ilişkileri kontrol edildikten sonra yapılmalıdır.
+		// Fotoğrafı kullanan başka kullanıcı var mı?
+		long usageCount = userRepository.countUsersUsingImage(imageId);
+
+		// Başka kullanıcı kullanmıyorsa görseli tamamen sil.
+		if (usageCount == 0) {
+			imageService.removeById(imageId);
+		}
 	}
 
 	@Transactional(readOnly = true)
 	public UserDTO getMyFriend(Long friendId) {
 
-	    UserDTO friend = getUser(friendId);
-	    User currentUser = getCurrentUser();
+		UserDTO friend = getUser(friendId);
+		User currentUser = getCurrentUser();
 
-	    if (currentUser == null || friend == null ||
-	            currentUser.getFriends() == null) {
-	        throw new BadRequestException(
-	                ErrorMessage.USER_NOT_FOUND_MESSAGE
-	        );
-	    }
+		if (currentUser == null || friend == null || currentUser.getFriends() == null) {
+			throw new BadRequestException(ErrorMessage.USER_NOT_FOUND_MESSAGE);
+		}
 
-	    boolean isFriend = currentUser.getFriends()
-	            .stream()
-	            .anyMatch(fr -> Objects.equals(fr.getId(), friend.getId()));
+		boolean isFriend = currentUser.getFriends().stream().anyMatch(fr -> Objects.equals(fr.getId(), friend.getId()));
 
-	    if (!isFriend) {
-	        throw new BadRequestException(ErrorMessage.USER_NOT_FRIEND);
-	    }
+		if (!isFriend) {
+			throw new BadRequestException(ErrorMessage.USER_NOT_FRIEND);
+		}
 
-	    return friend;
+		return friend;
 	}
-
 
 	@Transactional(readOnly = true)
 	public Set<String> getMyFriendImages(Long friendId) {
 
-	    UserDTO friend = getUser(friendId);
-	    User currentUser = getCurrentUser();
+		UserDTO friend = getUser(friendId);
+		User currentUser = getCurrentUser();
 
-	    if (currentUser == null || friend == null) {
-	        throw new BadRequestException(
-	            ErrorMessage.USER_NOT_FOUND_MESSAGE
-	        );
-	    }
+		if (currentUser == null || friend == null) {
+			throw new BadRequestException(ErrorMessage.USER_NOT_FOUND_MESSAGE);
+		}
 
-	    if (currentUser.getFriends() == null) {
-	        return Collections.emptySet();
-	    }
+		if (currentUser.getFriends() == null) {
+			return Collections.emptySet();
+		}
 
-	    boolean isFriend = currentUser.getFriends()
-	        .stream()
-	        .anyMatch(user ->
-	            Objects.equals(user.getId(), friend.getId())
-	        );
+		boolean isFriend = currentUser.getFriends().stream()
+				.anyMatch(user -> Objects.equals(user.getId(), friend.getId()));
 
-	    if (!isFriend) {
-	        throw new BadRequestException(
-	            ErrorMessage.USER_NOT_FRIEND
-	        );
-	    }
+		if (!isFriend) {
+			throw new BadRequestException(ErrorMessage.USER_NOT_FRIEND);
+		}
 
-	    // UserDTO içindeki myImages zaten Set<String>
-	    // Yani fotoğraf ID'leri doğrudan burada mevcut.
-	    return friend.getMyImages() != null
-	        ? friend.getMyImages()
-	        : Collections.emptySet();
+		// UserDTO içindeki myImages zaten Set<String>
+		// Yani fotoğraf ID'leri doğrudan burada mevcut.
+		return friend.getMyImages() != null ? friend.getMyImages() : Collections.emptySet();
 	}
 
 }

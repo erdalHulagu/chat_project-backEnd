@@ -1,6 +1,7 @@
 package com.sohbet.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -66,10 +67,30 @@ public class ImageService {
 //        return images;
 //    }
 //--------------------------------------------------------------------------------------------
+
+	@Transactional
 	public void removeById(String id) {
+
 		Image image = getImageById(id);
+
+		if (image == null) {
+			throw new ResourceNotFoundException("Silinecek fotoğraf bulunamadı.");
+		}
+
+		// Dosya sisteminde saklanan görsel varsa fiziksel dosyayı da sil.
+		if (image.getFilePath() != null && !image.getFilePath().isBlank()) {
+			try {
+				Files.deleteIfExists(new File(image.getFilePath()).toPath());
+			} catch (IOException e) {
+				throw new RuntimeException("Fotoğraf dosyası silinemedi.", e);
+			}
+		}
+
+		// ImageData ilişkisi CascadeType.ALL olduğu için
+		// ilişkili verinin de silinmesi beklenir.
 		imageRepository.delete(image);
 	}
+
 	// --------------------------------------------------------------------------------------------
 
 	public Image getImageById(String id) {

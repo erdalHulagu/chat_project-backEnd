@@ -1,5 +1,4 @@
 
-
 server:
   port: 8081
   error:
@@ -48,6 +47,11 @@ spring:
           auth: true
           starttls:
             enable: true
+
+livekit:
+  url: ws://localhost:7880
+  api-key: devkey
+  api-secret: caaab6f8e79f8764c29a12732f3ba53a8b4e7b09d1bb4830c2aa65637e777e6b
 
 logging:
   file:

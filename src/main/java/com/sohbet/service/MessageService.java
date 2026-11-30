@@ -26,6 +26,9 @@ import com.sohbet.request.SendMessageRequest;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
 @Service
 @Transactional
@@ -95,6 +98,68 @@ public class MessageService {
 
 		return savedMessage;
 	}
+
+	// Grup araması daveti gönder
+public void sendGroupCallInvitation(Long chatId, String callType) {
+
+    if (chatId == null || callType == null
+            || (!callType.equalsIgnoreCase("audio")
+            && !callType.equalsIgnoreCase("video"))) {
+        throw new IllegalArgumentException("Geçersiz grup araması bilgisi.");
+    }
+
+    User authenticatedUser = userService.getCurrentUser();
+
+    chatService.validateGroupCallAccess(chatId, authenticatedUser);
+
+    Chat chat = chatService.findChatById(chatId);
+
+    Set<User> recipients = new HashSet<>();
+
+    if (chat.getUsers() != null) {
+        recipients.addAll(chat.getUsers());
+    }
+
+    if (chat.getAdmins() != null) {
+        recipients.addAll(chat.getAdmins());
+    }
+
+    if (chat.getCreatedBy() != null) {
+        recipients.add(chat.getCreatedBy());
+    }
+
+    Map<String, Object> invitation = Map.of(
+            "type", "CALL_INVITATION",
+            "chatId", chatId,
+            "roomName", "chat-" + chatId,
+            "callType", callType.toLowerCase(),
+            "callerId", authenticatedUser.getId()
+    );
+
+    List<String> recipientEmails = recipients.stream()
+            .filter(Objects::nonNull)
+            .filter(member -> !Objects.equals(
+                    member.getId(), authenticatedUser.getId()))
+            .map(User::getEmail)
+            .filter(Objects::nonNull)
+            .distinct()
+            .toList();
+
+    TransactionSynchronizationManager.registerSynchronization(
+            new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    recipientEmails.forEach(email ->
+                            messagingTemplate.convertAndSendToUser(
+                                    email,
+                                    "/queue/messages",
+                                    invitation
+                            )
+                    );
+                }
+            }
+    );
+}
 
 	// Sohbet mesajlarını getir
 	@Transactional(readOnly = true)

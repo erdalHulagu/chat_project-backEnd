@@ -138,6 +138,32 @@ public class ChatService {
 		return chat;
 	}
 
+	public void validateGroupCallAccess(Long chatId, User user) {
+
+    if (chatId == null || user == null || user.getId() == null) {
+        throw new BadRequestException(ErrorMessage.NO_PERMISSION_MESSAGE);
+    }
+
+    Chat chat = findChatById(chatId);
+
+    if (!Boolean.TRUE.equals(chat.getIsGroup())) {
+        throw new BadRequestException("Bu sohbet bir grup değil.");
+    }
+
+    boolean isMember = chat.getUsers().stream()
+            .anyMatch(member -> member.getId().equals(user.getId()));
+
+    boolean isAdmin = chat.getAdmins().stream()
+            .anyMatch(admin -> admin.getId().equals(user.getId()));
+
+    boolean isCreator = chat.getCreatedBy() != null
+            && chat.getCreatedBy().getId().equals(user.getId());
+
+    if (!isMember && !isAdmin && !isCreator) {
+        throw new BadRequestException(ErrorMessage.NO_PERMISSION_MESSAGE);
+    }
+}
+
 	public ChatDTO findById(Long id) {
 		Chat chat = findChatById(id);
 		ChatDTO chatDTO = chatMapper.chatToChatDTO(chat);

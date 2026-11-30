@@ -21,12 +21,6 @@ public interface ChatRepository extends JpaRepository<Chat, Long>{
 	@Query("SELECT c from Chat c join c.users u where u.id=:userId")
 	public List<Chat> findChatByUserId(@Param("userId") Long userId);
 
-	
-
-//	@Query("Select c from Chat where c.isGroup=false and :user Member of c.users and :id Member of c.id")
-//     public Chat findSingleChatByuserIds(@Param("user") User user,
-//    		                              @Param("userId") Long userId);
-
     @Query("SELECT c FROM Chat c WHERE c.isGroup = false AND :user MEMBER OF c.users AND :currentUser MEMBER OF c.users")
     Chat findSingleChatByUserIds(@Param("user") User user,
     		                     @Param("currentUser") User currentUser);
@@ -36,17 +30,18 @@ public interface ChatRepository extends JpaRepository<Chat, Long>{
     		                     @Param("currentUser") User currentUser);
     
     List<Chat> findByCommunity_Id(Long communityId);
-//    @Query("SELECT c FROM Chat c WHERE c.isGroup = false AND :user MEMBER OF c.users")
-//    Chat findSingleChatByUserIds(@Param("user") User user);
-
-
-
-//    @Query("SELECT COUNT(c) > 0 FROM Chat c " +
-//    	       "JOIN c.messages m " +
-//    	       "WHERE c.isGroup = false AND m.user.id = :userId AND c.id = :chatId")
-//    	boolean existsPrivateChatByUserAndChatId(@Param("userId") Long userId,
-//    	                                         @Param("chatId") Long chatId);
-//    	                                         ;
+@Query("""
+    SELECT CASE WHEN COUNT(c) > 0 THEN true ELSE false END
+    FROM Chat c
+    JOIN c.users u
+    WHERE c.id = :chatId
+      AND c.isGroup = true
+      AND u.id = :userId
+""")
+boolean isUserMemberOfGroup(
+    @Param("chatId") Long chatId,
+    @Param("userId") Long userId
+);
 
    
 
